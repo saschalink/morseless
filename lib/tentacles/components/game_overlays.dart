@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flame/game.dart';
 import 'package:morseless/tentacles/dialogue/dialogue_exec.dart';
 
+import '../cutscenes/cutscene_overlay.dart';
 import '../dialogue/dialogue_model.dart';
 import '../dialogue/dialogue_styles.dart';
 import '../morseless_game.dart';
@@ -181,6 +182,8 @@ class _MorselessGameScreenState extends State<MorselessGameScreen> {
                 },
               );
             },
+            'CutsceneStageOverlay': (context, game) =>
+                CutsceneStageOverlay(stage: game.cutsceneStage),
             'ReceptionJumpscareOverlay': (context, game) {
               return ValueListenableBuilder<SpriteAnimation?>(
                 valueListenable: game.activeJumpscareAnimation,

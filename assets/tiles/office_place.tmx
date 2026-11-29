@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="81">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="82">
  <tileset firstgid="1" source="Pixel Interiors 32x32pxl.tsx"/>
  <tileset firstgid="188" source="TILESET INDOORS +Bathroom.tsx"/>
  <tileset firstgid="269" source="Office_BuildingTiles_32x32.tsx"/>
@@ -228,6 +228,12 @@
     <property name="dialogueId" value="scene2_table"/>
    </properties>
   </object>
+  <object id="81" x="227.333" y="321.333" width="36.6667" height="44">
+   <properties>
+    <property name="dialogueId" value="scene9_desk_investigate"/>
+    <property name="minScene" type="int" value="9"/>
+   </properties>
+  </object>
  </objectgroup>
  <objectgroup id="6" name="Portals">
   <properties>
@@ -239,10 +245,10 @@
    <property name="spawnY" type="float" value="0"/>
    <property name="targetMap" value=""/>
   </properties>
-  <object id="51" x="15.1745" y="163.126" width="13.2777" height="63.5432">
+  <object id="51" name="office_door" x="15.1745" y="163.126" width="13.2777" height="63.5432">
    <properties>
-    <property name="lockMessage" value=""/>
-    <property name="locked" type="bool" value="false"/>
+    <property name="lockMessage" value="&quot;I think i should speak to hamza first&quot;"/>
+    <property name="locked" type="bool" value="true"/>
     <property name="maxScene" type="int" value="0"/>
     <property name="minScene" type="int" value="0"/>
     <property name="spawnX" type="float" value="225"/>

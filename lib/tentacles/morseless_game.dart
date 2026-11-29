@@ -11,6 +11,7 @@ import 'package:morseless/tentacles/dialogue/dialogue_repository.dart';
 import 'package:morseless/tentacles/components/world_components.dart';
 
 import 'components/player_components.dart';
+import 'cutscenes/cutscene_stage.dart';
 
 class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHandlerComponents {
   TiledComponent? currentMap;
@@ -27,11 +28,137 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
   final ValueNotifier<SpriteAnimation?> activeCutsceneAnimation = ValueNotifier(null);
   final ValueNotifier<SpriteAnimation?> activeCutsceneCharacter = ValueNotifier(null);
 
+  final CutsceneStage cutsceneStage = CutsceneStage();
+  DateTime _lastDialogueClosed = DateTime.fromMillisecondsSinceEpoch(0);
+
   List<DialogueLine> _dialogueQueue = [];
   static const double defaultZoom = 3.0;
 
   Future<void> onMapLoaded(String mapFileName) async {}
   Future<void> onMapReady(String mapFileName) async {}
+
+  String currentMapFile = '';
+  PortalRedirect? redirectPortal(String map, String targetMap) => null;
+
+  bool _dialogueOpen = false;
+  bool _advancing = false;
+  int _dialogueSession = 0;
+  final List<Completer<void>> _closeWaiters = [];
+
+  bool get isDialogueOpen => _dialogueOpen;
+
+  bool get canInteractNow =>
+      !_dialogueOpen &&
+          !isCutsceneActive &&
+          !isTransitioning.value &&
+          DateTime.now().difference(_lastDialogueClosed) >=
+              const Duration(milliseconds: 600);
+
+  void interact(String dialogueId) {
+    if (!canInteractNow) return;
+    startDialogue(DialogueRepository.getDialogue(dialogueId));
+  }
+
+  Future<void> showDialogueAndWait(String dialogueId,
+      {bool interrupt = false}) async {
+    final lines = DialogueRepository.getDialogue(dialogueId);
+    if (lines.isEmpty) return;
+
+    while (_dialogueOpen) {
+      if (interrupt) {
+        cancelDialogue();
+        break;
+      }
+      final w = Completer<void>();
+      _closeWaiters.add(w);
+      await w.future;
+    }
+
+    final done = Completer<void>();
+    _closeWaiters.add(done);
+    startDialogue(lines);
+    await done.future;
+  }
+
+  void startDialogue(List<DialogueLine> lines) {
+    if (lines.isEmpty || _dialogueOpen) return;
+    _dialogueOpen = true;
+    _dialogueSession++;
+    _dialogueQueue = List.from(lines);
+    player.canMove = false;
+    overlays.add('DialogueOverlay');
+    advanceDialogue();
+  }
+
+  void cancelDialogue() {
+    if (!_dialogueOpen) return;
+    _dialogueSession++;
+    _advancing = false;
+    _dialogueQueue = [];
+    _closeDialogue();
+  }
+
+  void _closeDialogue() {
+    _lastDialogueClosed = DateTime.now();
+    _dialogueOpen = false;
+    activeDialogue.value = null;
+    overlays.remove('DialogueOverlay');
+    if (!isCutsceneActive) player.canMove = true;
+    for (final w in List.of(_closeWaiters)) {
+      if (!w.isCompleted) w.complete();
+    }
+    _closeWaiters.clear();
+  }
+
+  Future<void> advanceDialogue(
+      {String? branchDialogueId, String? optionFlag}) async {
+    if (!_dialogueOpen || _advancing) return;
+    final session = _dialogueSession;
+
+    if (optionFlag != null) storyFlags.add(optionFlag);
+
+    if (branchDialogueId != null) {
+      _dialogueQueue =
+      List<DialogueLine>.from(DialogueRepository.getDialogue(branchDialogueId));
+    }
+
+    if (_dialogueQueue.isEmpty) {
+      _closeDialogue();
+      return;
+    }
+
+    final line = _dialogueQueue.removeAt(0);
+
+    if (line.setFlag != null) storyFlags.add(line.setFlag!);
+    if (line.setFlag == 'has_basement_key') {
+      for (final portal in world.children.whereType<PortalZone>()) {
+        portal.isLocked = false;
+      }
+    }
+    if (line.setFlag == 'has_hamza_report') {
+      for (final portal in world.children.whereType<PortalZone>()) {
+        if (portal.targetMap == 'elevator.tmx') portal.isLocked = false;
+      }
+    }
+    if (line.setScene != null) currentScene = line.setScene!;
+
+    if (line.triggerJumpscare) {
+      _advancing = true;
+      await triggerJumpscare(
+        imageAsset: line.jumpscareAsset,
+        audioAsset: line.audioAsset,
+      );
+      _advancing = false;
+      if (session != _dialogueSession || !_dialogueOpen) return;
+    }
+
+    activeDialogue.value = line;
+
+    if (line.autoTeleport != null) {
+      final dest = line.autoTeleport!;
+      loadMap(dest.mapName, spawnX: dest.spawnX, spawnY: dest.spawnY);
+    }
+  }
 
   Future<void> loadMap(String mapFileName, {required double spawnX, required double spawnY}) async {
     isTransitioning.value = true;
@@ -46,6 +173,7 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
       currentMap = loadedMap;
       await world.add(currentMap!);
 
+      currentMapFile = fileName;
       _parseCollisions();
       _parsePortals();
       _parseInteractables();
@@ -101,6 +229,13 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         dialogueId: 'scene2_mitchell',
       );
     }
+    if (mapName == 'cafe.tmx'){
+      await spawnNpc(
+          spriteAsset: 'mother.png',
+          position: Vector2(222, 82),
+          dialogueId: 'scene4_cafe_mother',
+      );
+    }
   }
 
   void _parseCollisions() {
@@ -112,24 +247,6 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         size: Vector2(obj.width, obj.height),
       ));
     }
-  }
-
-  Future<void> showDialogueAndWait(String dialogueId) async {
-    final lines = DialogueRepository.getDialogue(dialogueId);
-    if (lines.isEmpty) return;
-
-    final completer = Completer<void>();
-    startDialogue(lines);
-
-    void listener() {
-      if (activeDialogue.value == null && !completer.isCompleted) {
-        activeDialogue.removeListener(listener);
-        completer.complete();
-      }
-    }
-
-    activeDialogue.addListener(listener);
-    await completer.future;
   }
 
   Future<void> spawnGridNpc({
@@ -243,40 +360,63 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
     ]);
   }
 
-  void _parsePortals() {
+  Future<void> _parsePortals() async {
     final group = currentMap?.tileMap.getLayer<ObjectGroup>('Portals');
     if (group == null) return;
 
     for (final obj in group.objects) {
-      final portal = PortalZone(
-        position: Vector2(obj.x, obj.y),
-        size: Vector2(obj.width, obj.height),
-        targetMap: obj.properties.getValue<String>('targetMap') ?? '',
-        spawnX: (obj.properties.getValue<num>('spawnX') ?? 100).toDouble(),
-        spawnY: (obj.properties.getValue<num>('spawnY') ?? 100).toDouble(),
-        isLocked: obj.properties.getValue<bool>('locked') ?? false,
-        lockMessage: obj.properties.getValue<String>('lockMessage'),
-        minScene: obj.properties.getValue<int>('minScene'),
-        maxScene: obj.properties.getValue<int>('maxScene'),
-      );
+      for (final obj in group.objects) {
+        var targetMap = obj.properties.getValue<String>('targetMap') ?? '';
+        var spawnX = (obj.properties.getValue<num>('spawnX') ?? 100).toDouble();
+        var spawnY = (obj.properties.getValue<num>('spawnY') ?? 100).toDouble();
 
-      if (portal.isLocked && storyFlags.contains('has_basement_key')) {
-        portal.isLocked = false;
+        final redirect = redirectPortal(currentMapFile, targetMap);
+        if (redirect != null) {
+          targetMap = redirect.targetMap;
+          spawnX = redirect.spawnX;
+          spawnY = redirect.spawnY;
+        }
+
+        final portal = PortalZone(
+          position: Vector2(obj.x, obj.y),
+          size: Vector2(obj.width, obj.height),
+          targetMap: targetMap,
+          spawnX: spawnX,
+          spawnY: spawnY,
+          isLocked: obj.properties.getValue<bool>('locked') ?? false,
+          lockMessage: obj.properties.getValue<String>('lockMessage'),
+          minScene: obj.properties.getValue<int>('minScene'),
+          maxScene: obj.properties.getValue<int>('maxScene'),
+        );
+        if (portal.isLocked &&
+            (storyFlags.contains('has_basement_key') ||
+                (portal.targetMap == 'elevator.tmx' &&
+                    storyFlags.contains('has_hamza_report')))) {
+          portal.isLocked = false;
+        }
+        await world.add(portal);
       }
-
-      world.add(portal);
     }
   }
 
   void _parseInteractables() {
     final group = currentMap?.tileMap.getLayer<ObjectGroup>('Interactables');
-    if (group == null) return;
+    if (group == null) {
+      debugPrint('[interactables] NO layer named "Interactables" in this map');
+      return;
+    }
 
     for (final obj in group.objects) {
       final activeScene = obj.properties.getValue<int>('activeScene') ?? 0;
-      if (activeScene > 0 && currentScene != activeScene) continue;
-
       final dialogueId = obj.properties.getValue<String>('dialogueId') ?? '';
+
+      if (activeScene > 0 && currentScene != activeScene) {
+        debugPrint('[interactables] SKIPPED "${obj.name}" dialogueId="$dialogueId": '
+            'activeScene=$activeScene but currentScene=$currentScene');
+        continue;
+      }
+      debugPrint('[interactables] spawned "${obj.name}" dialogueId="$dialogueId" '
+          'at ${obj.x},${obj.y} size ${obj.width}x${obj.height}');
       final autoTrigger = obj.properties.getValue<bool>('autoTrigger') ?? false;
       final spriteName = obj.properties.getValue<String>('sprite') ?? '';
 
@@ -308,55 +448,6 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
 
   bool isCutsceneActive = false;
 
-  void startDialogue(List<DialogueLine> lines) {
-    if (lines.isEmpty) return;
-    _dialogueQueue = List.from(lines);
-    player.canMove = false;
-    overlays.add('DialogueOverlay');
-    advanceDialogue();
-  }
-
-  Future<void> advanceDialogue({String? branchDialogueId, String? optionFlag}) async {
-    if (optionFlag != null) storyFlags.add(optionFlag);
-
-    if (branchDialogueId != null) {
-      _dialogueQueue = DialogueRepository.getDialogue(branchDialogueId);
-    }
-
-    if (_dialogueQueue.isEmpty) {
-      activeDialogue.value = null;
-      overlays.remove('DialogueOverlay');
-      if (!isCutsceneActive) {
-        player.canMove = true;
-      }
-      return;
-    }
-
-    final line = _dialogueQueue.removeAt(0);
-
-    if (line.setFlag != null)
-      storyFlags.add(line.setFlag!);
-      if (line.setFlag == 'has_basement_key') {
-        for (final portal in world.children.whereType<PortalZone>()) {
-          portal.isLocked = false;
-      }
-    }
-    if (line.setScene != null) currentScene = line.setScene!;
-
-    if (line.triggerJumpscare) {
-      await triggerJumpscare(
-      imageAsset: line.jumpscareAsset,
-      audioAsset: line.audioAsset,
-      );
-    }
-
-    activeDialogue.value = line;
-
-    if (line.autoTeleport != null) {
-      final dest = line.autoTeleport!;
-      loadMap(dest.mapName, spawnX: dest.spawnX, spawnY: dest.spawnY);
-    }
-  }
 
   Future<void> triggerJumpscare({String? imageAsset, String? audioAsset}) async {
     String validAsset = 'FLASH_FALLBACK';
@@ -423,4 +514,11 @@ class NpcComponent extends SpriteAnimationComponent with HasGameRef<MorselessGam
       debugPrint('Could not load NPC sprite $spriteAsset: $e');
     }
   }
+}
+
+class PortalRedirect {
+  const PortalRedirect(this.targetMap, this.spawnX, this.spawnY);
+  final String targetMap;
+  final double spawnX;
+  final double spawnY;
 }

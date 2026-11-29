@@ -39,8 +39,8 @@
 0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="6" name="Interactables"/>
- <objectgroup id="5" name="Portals">
+ <objectgroup id="6" name="Interactables" visible="0"/>
+ <objectgroup id="5" name="Portals" visible="0">
   <properties>
    <property name="lockMessage" value=""/>
    <property name="locked" type="bool" value="false"/>
@@ -62,7 +62,7 @@
    </properties>
   </object>
  </objectgroup>
- <objectgroup id="4" name="Collisions">
+ <objectgroup id="4" name="Collisions" visible="0">
   <object id="3" x="-4.8808" y="-8.25981" width="266.567" height="52.9379"/>
   <object id="4" x="-4.8808" y="39.0464" width="10.137" height="231.65"/>
   <object id="5" x="251.549" y="37.92" width="10.5125" height="231.65"/>

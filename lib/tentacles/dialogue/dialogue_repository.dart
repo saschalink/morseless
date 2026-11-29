@@ -1,6 +1,9 @@
 import 'dialogue_model.dart';
 import 'dart:math';
 
+import '../cutscenes/cutscene_dialogue.dart';
+
+
 class DialogueRepository {
   static final Random _random = Random();
 
@@ -28,12 +31,8 @@ class DialogueRepository {
     }
 
     return _scripts[id] ??
-        [
-          DialogueLine(
-            speaker: 'System',
-            text: '[Missing dialogue ID: $id]',
-          )
-        ];
+        CutsceneDialogue.scripts[id] ??
+        [ DialogueLine(speaker: 'System', text: '[Missing dialogue ID: $id]') ];
   }
 
   static final Map<String, List<DialogueLine>> _scripts = {
@@ -289,6 +288,16 @@ class DialogueRepository {
         text: 'You... too I guess.',
         setFlag: 'report_delivered',
         setScene: 4,
+      ),
+    ],
+
+    'scene4_cafe_mother' : [
+      DialogueLine(speaker: 'Barrista', text: 'I only talk to people with money',
+        options: [
+          DialogueOption(text: 'As much as i want to retaliate, its pretty understandable'),
+            DialogueOption(text: 'Never liked her but atleast she acknowledges me')
+
+        ]
       ),
     ],
 
@@ -601,7 +610,7 @@ class DialogueRepository {
           speaker: 'Man with Bat',
           text:
           'Exactly, exactly! These guys... just wanted to get the last bit of your wages. Finish them.'),
-      DialogueLine(speaker: 'Mother', text: "Don't...!"),
+      DialogueLine(speaker: 'Barrista', text: "Don't...!"),
       DialogueLine(
           speaker: 'Man with Bat', text: 'Haha... how foolish you are James.'),
       DialogueLine(speaker: 'James', text: 'What do you mean?'),

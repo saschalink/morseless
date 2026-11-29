@@ -27,6 +27,7 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
   final double speed = 90.0;
   Vector2 moveDirection = Vector2.zero();
   Vector2 _lastValidPosition = Vector2.zero();
+  DateTime _lastLockMessage = DateTime.fromMillisecondsSinceEpoch(0);
   FacingDirection facing = FacingDirection.down;
 
   static final Vector2 frameSize = Vector2(16, 32);
@@ -160,6 +161,8 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
   void update(double dt) {
     super.update(dt);
 
+    if (canMove) _lastValidPosition.setFrom(position);
+
     if (!canMove || moveDirection == Vector2.zero() ||
         gameRef.isTransitioning.value) {
       _setIdleAnimation();
@@ -252,8 +255,7 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
             event.logicalKey == LogicalKeyboardKey.space)) {
       final interactable = gameRef.nearbyPrompt.value;
       if (interactable != null) {
-        final lines = DialogueRepository.getDialogue(interactable.dialogueId);
-        gameRef.startDialogue(lines);
+        gameRef.interact(interactable.dialogueId);
       }
     }
     return true;
@@ -266,17 +268,26 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
 
     if (other is PortalZone && !gameRef.isTransitioning.value) {
       if (!other.canEnter(gameRef)) {
-        position = _lastValidPosition;
-        final msg = (other.lockMessage != null &&
-            other.lockMessage!.trim().isNotEmpty)
-            ? other.lockMessage!
-            : "I don't need to go that way right now.";
-        gameRef.startDialogue([
-          DialogueLine(
-            speaker: 'James',
-            text: msg,
-          ),
-        ]);
+        position.setFrom(_lastValidPosition);
+        moveDirection = Vector2.zero();
+        // Only show the "locked" line once in a while, not on every bump.
+        final now = DateTime.now();
+        if (!gameRef.isDialogueOpen &&
+            !gameRef.isCutsceneActive &&
+            now.difference(_lastLockMessage) >
+                const Duration(milliseconds: 2500)) {
+          _lastLockMessage = now;
+          final msg = (other.lockMessage != null &&
+              other.lockMessage!.trim().isNotEmpty)
+              ? other.lockMessage!
+              : "I don't need to go that way right now.";
+          gameRef.startDialogue([
+            DialogueLine(
+              speaker: 'James',
+              text: msg,
+            ),
+          ]);
+        }
         return;
       }
       gameRef.loadMap(
@@ -284,7 +295,7 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
     } else if (other is InteractableZone) {
       if (other.autoTrigger && !other.hasTriggered) {
         other.hasTriggered = true;
-        gameRef.startDialogue(DialogueRepository.getDialogue(other.dialogueId));
+        gameRef.interact(other.dialogueId);
       } else {
         gameRef.nearbyPrompt.value = other;
       }

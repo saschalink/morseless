@@ -3,17 +3,24 @@ import 'package:flame/components.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:morseless/tentacles/morseless_game.dart';
 import 'package:flutter/foundation.dart';
+import '../story/story_script.dart';
+
+import '../components/portal_zones.dart';
+import '../cutscenes/cutscene_library.dart';
+import '../cutscenes/cutscene_runner.dart';
 
 class MorselessDialogueExec extends MorselessGame {
   static final Vector2 bossDeskPosition = Vector2(1133, 506);
   bool _receptionDialoguePending = false;
-  static final Vector2 receptionistPosition = Vector2(873, 261);
-
+  static final Vector2 receptionistPosition = Vector2(343, 207);
+  bool get isElevatorUnlocked => storyFlags.contains(flagGotHamzaReport);
 
   static const String bossIdleAsset = 'Characters/Adam_idle_anim_16x16.png';
   static const String bossWalkAsset = 'Characters/Adam_run_16x16.png';
   static final Vector2 characterFrameSize = Vector2(16, 32);
   static final Vector2 characterRenderSize = Vector2(24, 48);
+  static const String flagGotHamzaReport = 'has_hamza_report';
+  static const String hamzaDialogueId = 'scene2_hamza';
 
   @override
   Future<void> onLoad() async {
@@ -35,49 +42,22 @@ class MorselessDialogueExec extends MorselessGame {
     await loadMap('begin.tmx', spawnX: 616, spawnY: 454);
     await Future.delayed(const Duration(seconds: 5));
     for (int i = 1; i <= 6; i++) {
-      await showDialogueAndWait('scene1_$i');
+      await showDialogueAndWait('scene1_$i', interrupt: true);
       await Future.delayed(const Duration(seconds: 2));
     }
-    await showDialogueAndWait('scene1_7');
+    await showDialogueAndWait('scene1_7', interrupt: true);
     await Future.delayed(const Duration(milliseconds: 700));
     currentScene = 2;
     await loadMap('office_place.tmx', spawnX: 297, spawnY: 351);
     await _runSceneTwoOfficeCutsceneAndWalk();
-
   }
 
   Future<void> _runSceneTwoOfficeCutsceneAndWalk() async {
-    isCutsceneActive = true;
-    player.canMove = false;
-    player.moveDirection = Vector2.zero();
+    await playCutsceneId('boss_talk');
+    unawaited(_bossWalksToDesk());
+  }
 
-    final officeSheet = await images.load('office.png');
-    final officeAnim = SpriteAnimation.fromFrameData(
-      officeSheet,
-      SpriteAnimationData.sequenced(
-        amount: 6,
-        stepTime: 0.16,
-        textureSize: Vector2(
-          officeSheet.width / 6,
-          officeSheet.height.toDouble(),
-        ),
-        loop: true,
-      ),
-    );
-
-    activeCutsceneAnimation.value = officeAnim;
-    activeCutsceneCharacter.value = await _createBossCutsceneAnimation(
-      texturePosition: Vector2(16 * 18, 0),
-    );
-    overlays.add('CutsceneOverlay');
-
-    await showDialogueAndWait('scene1_wake_office');
-    await showDialogueAndWait('scene2_boss');
-
-    activeCutsceneCharacter.value = null;
-    activeCutsceneAnimation.value = null;
-    overlays.remove('CutsceneOverlay');
-
+  Future<void> _bossWalksToDesk() async {
     final walkingBoss = NpcComponent(
       spriteAsset: bossWalkAsset,
       position: Vector2(140, 600),
@@ -88,7 +68,7 @@ class MorselessDialogueExec extends MorselessGame {
     );
 
     await world.add(walkingBoss);
-    _walkComponentTo(walkingBoss, bossDeskPosition, speed: 65.0);
+    await _walkComponentTo(walkingBoss, bossDeskPosition, speed: 65.0);
     walkingBoss.removeFromParent();
 
     await spawnNpc(
@@ -100,9 +80,47 @@ class MorselessDialogueExec extends MorselessGame {
       frameSize: characterFrameSize,
       texturePosition: Vector2(16 * 18, 0),
     );
+  }
 
-    isCutsceneActive = false;
-    player.canMove = true;
+  @override
+  void interact(String dialogueId) {
+    if (!canInteractNow) return;
+
+    // Hamza keeps his special handling
+    if (dialogueId == hamzaDialogueId) {
+      super.interact(dialogueId);
+      if (!storyFlags.contains(flagGotHamzaReport)) {
+        storyFlags.add(flagGotHamzaReport);
+        _unlockElevatorPortal();
+      }
+      return;
+    }
+
+    final beat = StoryScript.matchInteract(dialogueId, this);
+    if (beat != null) {
+      unawaited(runBeat(beat));
+      return;
+    }
+    if (StoryScript.hasInteractBeats(dialogueId)) return;
+
+    super.interact(dialogueId);
+  }
+
+  Future<void> runBeat(StoryBeat b) async {
+    if (!b.repeatable) storyFlags.add(b.doneFlag);
+    storyFlags.addAll(b.setFlags);
+    if (b.setScene != null) currentScene = b.setScene!;
+
+    if (b.cutscene != null) {
+      await playCutsceneId(b.cutscene!);
+    } else if (b.dialogue != null) {
+      await showDialogueAndWait(b.dialogue!);
+    }
+  }
+
+  Future<void> _runMapBeats(String mapFileName) async {
+    final beat = StoryScript.matchEnterMap(mapFileName, this);
+    if (beat != null) await runBeat(beat);
   }
 
   @override
@@ -114,8 +132,21 @@ class MorselessDialogueExec extends MorselessGame {
     }
   }
 
+  void _unlockElevatorPortal() {
+    for (final portal in world.children.whereType<PortalZone>()) {
+      if (portal.targetMap == 'elevator.tmx' || portal.targetMap == 'elevator_door') {
+        portal.isLocked = false;
+      }
+    }
+  }
+
   @override
   Future<void> onMapLoaded(String mapFileName) async {
+    if (mapFileName == 'office_place.tmx' &&
+        storyFlags.contains(flagGotHamzaReport)) {
+      _unlockElevatorPortal();
+    }
+
     if (mapFileName == 'reception.tmx' &&
         !storyFlags.contains('entered_reception_first_time')) {
       storyFlags.add('entered_reception_first_time');
@@ -136,18 +167,41 @@ class MorselessDialogueExec extends MorselessGame {
 
   @override
   Future<void> onMapReady(String mapFileName) async {
-    if (!_receptionDialoguePending) return;
-    _receptionDialoguePending = false;
+    if (_receptionDialoguePending) {
+      _receptionDialoguePending = false;
+      player.canMove = false;
+      await Future.delayed(const Duration(milliseconds: 1200));
+      await showDialogueAndWait('scene3_receptionist');
+      return;
+    }
+    await _runMapBeats(mapFileName);
+  }
+  @override
+  PortalRedirect? redirectPortal(String map, String targetMap) =>
+      StoryScript.redirect(this, map, targetMap);
 
-    player.canMove = false;
-    await Future.delayed(const Duration(milliseconds: 1200));
-    await showDialogueAndWait('scene3_receptionist');
+  static final Vector2 receptionistMorningPosition = Vector2(461, 328);
+
+
+  Future<void> _spawnReceptionist() {
+    final later = currentScene >= 8;
+    return spawnNpc(
+      spriteAsset: 'recep.png',
+      position: later ? receptionistMorningPosition : receptionistPosition,
+      dialogueId: later ? 'receptionist_idle' : 'scene3_receptionist',
+    );
   }
 
-  Future<void> _spawnReceptionist() => spawnNpc(
-    spriteAsset: 'recep.png',
+  Future<void> _spawnCafePerson() => spawnNpc(
+    spriteAsset: 'mother.png',
     position: receptionistPosition,
-    dialogueId: 'scene3_receptionist',
+    dialogueId: 'scene4_cafe_mother',
+  );
+
+  Future<void> _spawnCafeHadel() => spawnNpc(
+    spriteAsset: 'hadel.png',
+    position: receptionistPosition,
+    dialogueId: 'scene4_cafe_mother',
   );
 
   Future<void> playReceptionEntryJumpscare({
@@ -192,21 +246,6 @@ class MorselessDialogueExec extends MorselessGame {
       overlays.remove('ReceptionJumpscareOverlay');
       activeJumpscareAnimation.value = null;
     }
-  }
-
-  Future<SpriteAnimation> _createBossCutsceneAnimation({
-    required Vector2 texturePosition,
-  }) async {
-    final sheet = await images.load(bossIdleAsset);
-    return SpriteAnimation.fromFrameData(
-      sheet,
-      SpriteAnimationData.sequenced(
-        amount: 6,
-        stepTime: 0.16,
-        textureSize: characterFrameSize,
-        texturePosition: texturePosition,
-      ),
-    );
   }
 
   Future<void> _walkComponentTo(

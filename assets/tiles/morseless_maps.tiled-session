@@ -1,5 +1,5 @@
 {
-    "activeFile": "elevator.tmx",
+    "activeFile": "reception.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -94,8 +94,8 @@
         },
         "begin.tmx": {
             "expandedObjectLayers": [
-                3,
-                4
+                4,
+                3
             ],
             "scale": 1.5,
             "selectedLayer": 2,
@@ -113,10 +113,10 @@
                 7
             ],
             "scale": 1.1139,
-            "selectedLayer": 3,
+            "selectedLayer": 5,
             "viewCenter": {
-                "x": 319.5978094981596,
-                "y": 239.24948379567292
+                "x": 320.04668282610646,
+                "y": 239.69835712361973
             }
         },
         "classic_furnitureset.tsx": {
@@ -124,14 +124,14 @@
         },
         "elevator.tmx": {
             "expandedObjectLayers": [
-                4,
-                5
+                5,
+                4
             ],
             "scale": 2.6635,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 128.0270321006195,
-                "y": 127.83930917965084
+                "x": 127.83930917965085,
+                "y": 128.0270321006195
             }
         },
         "fancy_mansion_furnitureset.tsx": {
@@ -144,8 +144,8 @@
         },
         "friend_house_basement.tmx": {
             "expandedObjectLayers": [
-                6,
-                5
+                5,
+                6
             ],
             "scale": 0.3949,
             "selectedLayer": 4,
@@ -156,11 +156,12 @@
         },
         "friend_house_first.tmx": {
             "expandedObjectLayers": [
+                5,
                 6,
-                5
+                4
             ],
             "scale": 1.1969,
-            "selectedLayer": 4,
+            "selectedLayer": 3,
             "viewCenter": {
                 "x": 320.411061909934,
                 "y": 239.78611412816446
@@ -182,16 +183,17 @@
             "scaleInDock": 1
         },
         "makeshift_room_door_tiles.tsx": {
-            "scaleInDock": 1
+            "scaleInDock": 1,
+            "scaleInEditor": 1
         },
         "office_place.tmx": {
             "expandedObjectLayers": [
-                7,
+                5,
                 6,
-                5
+                7
             ],
             "scale": 1.5,
-            "selectedLayer": 5,
+            "selectedLayer": 4,
             "viewCenter": {
                 "x": 640.3333333333333,
                 "y": 480
@@ -204,19 +206,21 @@
             "scale": 0.75,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 1561.3333333333333,
-                "y": 479.33333333333326
+                "x": 640.6666666666666,
+                "y": 480
             }
         },
         "player_house.tmx": {
             "expandedObjectLayers": [
+                11,
+                9,
                 10
             ],
             "scale": 1.8069791666666666,
-            "selectedLayer": 6,
+            "selectedLayer": 5,
             "viewCenter": {
-                "x": 187.60592609673142,
-                "y": 191.75649968294232
+                "x": 239.9031532829884,
+                "y": 192.03320458868967
             }
         },
         "professional_kitchen.tsx": {
@@ -230,20 +234,21 @@
             "scale": 0.75,
             "selectedLayer": 5,
             "viewCenter": {
-                "x": 370.6666666666667,
-                "y": 227.33333333333326
+                "x": 730.6666666666666,
+                "y": 327.33333333333326
             }
         },
         "road_five.tmx": {
             "expandedObjectLayers": [
+                6,
                 8,
                 7
             ],
             "scale": 0.8253,
-            "selectedLayer": 5,
+            "selectedLayer": 4,
             "viewCenter": {
-                "x": 640.9790379256027,
-                "y": 399.248758027384
+                "x": 640.3731976251061,
+                "y": 399.85459832788075
             }
         },
         "road_four.tmx": {
@@ -254,38 +259,38 @@
             "scale": 0.7434,
             "selectedLayer": 5,
             "viewCenter": {
-                "x": 318.80548829701377,
-                "y": 479.55340328221683
+                "x": 319.47807371536186,
+                "y": 480.2259887005649
             }
         },
         "road_one.tmx": {
             "expandedObjectLayers": [
-                6,
-                5
+                5,
+                6
             ],
             "scale": 0.54209375,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 1197.2098922003802,
-                "y": 478.69948694298716
+                "x": 799.6771776099613,
+                "y": 479.62183662881176
             }
         },
         "road_three.tmx": {
             "expandedObjectLayers": [
-                6,
-                5
+                5,
+                6
             ],
             "scale": 0.9259,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": 307.8086186413219,
-                "y": 415.2716276055729
+                "x": 559.9956798790365,
+                "y": 399.61118911329515
             }
         },
         "road_two.tmx": {
             "expandedObjectLayers": [
-                7,
-                8
+                8,
+                7
             ],
             "scale": 0.6805859375,
             "selectedLayer": 5,
@@ -296,8 +301,8 @@
         },
         "schop_one.tmx": {
             "expandedObjectLayers": [
-                4,
-                5
+                5,
+                4
             ],
             "scale": 0.4406,
             "selectedLayer": 0,
@@ -336,9 +341,17 @@
         "road_two.tmx",
         "elevator.tmx",
         "schop_one.tmx",
-        "begin.tmx",
         "TALLGRASS.tsx",
-        "SNOW.tsx"
+        "SNOW.tsx",
+        "cafe.tmx",
+        "road_three.tmx",
+        "road_five.tmx",
+        "road_four.tmx",
+        "road_one.tmx",
+        "player_house.tmx",
+        "outside_player_house.tmx",
+        "makeshift_room_door_tiles.tsx",
+        "begin.tmx"
     ],
     "project": "morseless_maps.tiled-project",
     "property.type": "string",
@@ -347,14 +360,14 @@
         "friend_house_basement.tmx",
         "friend_house_first.tmx",
         "office_place.tmx",
-        "reception.tmx",
-        "road_two.tmx",
-        "SNOW.tsx",
-        "TALLGRASS.tsx",
         "begin.tmx",
-        "schop_one.tmx",
-        "elevator.tmx",
-        "Alex_16x16.tsx"
+        "makeshift_room_door_tiles.tsx",
+        "outside_player_house.tmx",
+        "player_house.tmx",
+        "road_one.tmx",
+        "road_four.tmx",
+        "road_five.tmx",
+        "road_three.tmx"
     ],
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {

@@ -82,7 +82,7 @@ class DialogueStyles {
       fallbackIcon: Icons.warning_amber_rounded,
       accentColor: Colors.red,
     ),
-    'mother': SpeakerStyle(
+    'barrista': SpeakerStyle(
       backgroundColor: Color(0xEB1A1118),
       iconAsset: 'assets/images/mother_head.png', //amelia black
       fallbackIcon: Icons.favorite_border,

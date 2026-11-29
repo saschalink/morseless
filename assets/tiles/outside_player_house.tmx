@@ -133,8 +133,8 @@
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
     <property name="minScene" type="int" value="0"/>
-    <property name="spawnX" type="float" value="236"/>
-    <property name="spawnY" type="float" value="252"/>
+    <property name="spawnX" type="float" value="235"/>
+    <property name="spawnY" type="float" value="239"/>
     <property name="targetMap" value="player_house.tmx"/>
    </properties>
   </object>

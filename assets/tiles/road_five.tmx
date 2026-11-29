@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="25" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="50">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="25" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="52">
  <tileset firstgid="1" source="Tilemap.tsx"/>
  <tileset firstgid="1441" source="snow_nature_tileset.tsx"/>
  <layer id="2" name="Tile Layer 2" width="40" height="25">
@@ -118,7 +118,14 @@
 0,0,0,0,1511,1512,0,0,0,1511,1512,0,0,0,0,0,0,0,1511,1512,0,0,0,1511,1512,0,0,1511,1512,0,0,0,1511,1512,0,0,1511,1512,0,0
 </data>
  </layer>
- <objectgroup id="6" name="Interactables"/>
+ <objectgroup id="6" name="Interactables">
+  <object id="51" x="956.016" y="267.781" width="42.4088" height="19.3869">
+   <properties>
+    <property name="dialogueId" value="scene10_front_door"/>
+    <property name="minScene" type="int" value="10"/>
+   </properties>
+  </object>
+ </objectgroup>
  <objectgroup id="7" name="Portals">
   <properties>
    <property name="lockMessage" value=""/>

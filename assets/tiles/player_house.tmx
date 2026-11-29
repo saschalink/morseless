@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="15" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="12" nextobjectid="11">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="15" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="12" nextobjectid="15">
  <tileset firstgid="1" source="classic_furnitureset.tsx"/>
  <tileset firstgid="122" source="makeshift_room_door_tiles.tsx"/>
  <tileset firstgid="338" source="makeshift_furnitureset.tsx"/>
@@ -86,7 +86,18 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="9" name="Interactables"/>
+ <objectgroup id="9" name="Interactables">
+  <object id="11" x="164.916" y="91.866" width="53.6808" height="18.8159">
+   <properties>
+    <property name="dialogueId" value="bed_home"/>
+   </properties>
+  </object>
+  <object id="14" name="fridge_home" x="126.731" y="185.392" width="32.0978" height="72.4967">
+   <properties>
+    <property name="dialogueId" value="fridge_home"/>
+   </properties>
+  </object>
+ </objectgroup>
  <objectgroup id="10" name="Portals">
   <properties>
    <property name="lockMessage" value=""/>
