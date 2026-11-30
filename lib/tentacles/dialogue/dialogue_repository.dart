@@ -507,7 +507,7 @@ class DialogueRepository {
         speaker: 'Hadel',
         text: 'You look pale and disturbed... here come inside.',
         setScene: 11,
-        autoTeleport: const MapTransitionTarget('friends_house.tmx', 160, 220),
+        autoTeleport: const MapTransitionTarget('friend_house_ground.tmx', 270, 505),
       ),
     ],
 

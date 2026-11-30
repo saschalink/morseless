@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="15" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="12" nextobjectid="15">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="15" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="16">
  <tileset firstgid="1" source="classic_furnitureset.tsx"/>
  <tileset firstgid="122" source="makeshift_room_door_tiles.tsx"/>
  <tileset firstgid="338" source="makeshift_furnitureset.tsx"/>
@@ -110,10 +110,10 @@
   </properties>
   <object id="10" x="223.578" y="284.453" width="30.9909" height="9.40797">
    <properties>
-    <property name="lockMessage" value=""/>
+    <property name="lockMessage" value="I should get some sleep first."/>
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
-    <property name="minScene" type="int" value="0"/>
+    <property name="minScene" type="int" value="8"/>
     <property name="spawnX" type="float" value="148"/>
     <property name="spawnY" type="float" value="255"/>
     <property name="targetMap" value="outside_player_house.tmx"/>
@@ -130,5 +130,14 @@
   <object id="7" x="257.889" y="68.0694" width="25.4569" height="11.6216"/>
   <object id="8" x="133.372" y="194.247" width="21.0296" height="13.8352"/>
   <object id="9" x="133.925" y="235.753" width="18.8159" height="7.19433"/>
+ </objectgroup>
+ <objectgroup id="12" name="Lights">
+  <object id="15" x="268.957" y="76.3706">
+   <properties>
+    <property name="color" value="#FFC66E"/>
+    <property name="intensity" type="float" value="6"/>
+   </properties>
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

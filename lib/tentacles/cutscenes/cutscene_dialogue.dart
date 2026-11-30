@@ -162,6 +162,11 @@ class CutsceneDialogue {
           speaker: 'James',
           text: "Nothing in the fridge still. I may as well just go to work."),
     ],
+    'scene8_fridge_empty': [
+      DialogueLine(
+          speaker: 'James',
+          text: "Still nothing but ketchup. I may as well just go to work."),
+    ],
     'receptionist_idle': [
       DialogueLine(speaker: 'Receptionist', text: 'Have a good day.'),
     ],
@@ -192,6 +197,16 @@ class CutsceneDialogue {
           text: "Its the second to last house before the place where road networks is blocked."),
     ],
 
+    'scene9_boss_checkin' : [
+      DialogueLine(
+        speaker: 'Boss',
+        text:
+        'I just saw you completed the spreadsheet matrices, good work today. Rest well.',
+        setFlag: 'found_hadels_address',
+        setScene: 10,
+      ),
+    ],
+
     'scene13_confront': [
       DialogueLine(
           speaker: 'Man with Bat',
@@ -212,6 +227,7 @@ class CutsceneDialogue {
       DialogueLine(speaker: 'Mother', text: "Don't...!"),
     ],
 
+    // Basement in the dark (second half): played by dark_explanation
     'scene13_explanation': [
       DialogueLine(
           speaker: 'Man with Bat', text: 'Haha... how foolish you are James.'),

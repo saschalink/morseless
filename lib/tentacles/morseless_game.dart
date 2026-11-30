@@ -11,6 +11,7 @@ import 'package:morseless/tentacles/dialogue/dialogue_repository.dart';
 import 'package:morseless/tentacles/components/world_components.dart';
 
 import 'components/player_components.dart';
+import 'ambience/ambience_controller.dart';
 import 'cutscenes/cutscene_stage.dart';
 
 class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHandlerComponents {
@@ -29,6 +30,7 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
   final ValueNotifier<SpriteAnimation?> activeCutsceneCharacter = ValueNotifier(null);
 
   final CutsceneStage cutsceneStage = CutsceneStage();
+  final AmbienceController ambience = AmbienceController();
   DateTime _lastDialogueClosed = DateTime.fromMillisecondsSinceEpoch(0);
 
   List<DialogueLine> _dialogueQueue = [];
@@ -175,7 +177,7 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
 
       currentMapFile = fileName;
       _parseCollisions();
-      _parsePortals();
+      await _parsePortals();
       _parseInteractables();
       await spawnNpcsForMap(fileName);
       await onMapLoaded(fileName);
@@ -231,9 +233,9 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
     }
     if (mapName == 'cafe.tmx'){
       await spawnNpc(
-          spriteAsset: 'mother.png',
-          position: Vector2(222, 82),
-          dialogueId: 'scene4_cafe_mother',
+        spriteAsset: 'mother.png',
+        position: Vector2(222, 82),
+        dialogueId: 'scene4_cafe_mother',
       );
     }
   }
@@ -365,37 +367,37 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
     if (group == null) return;
 
     for (final obj in group.objects) {
-      for (final obj in group.objects) {
-        var targetMap = obj.properties.getValue<String>('targetMap') ?? '';
-        var spawnX = (obj.properties.getValue<num>('spawnX') ?? 100).toDouble();
-        var spawnY = (obj.properties.getValue<num>('spawnY') ?? 100).toDouble();
+      var targetMap = obj.properties.getValue<String>('targetMap') ?? '';
+      var spawnX = (obj.properties.getValue<num>('spawnX') ?? 100).toDouble();
+      var spawnY = (obj.properties.getValue<num>('spawnY') ?? 100).toDouble();
 
-        final redirect = redirectPortal(currentMapFile, targetMap);
-        if (redirect != null) {
-          targetMap = redirect.targetMap;
-          spawnX = redirect.spawnX;
-          spawnY = redirect.spawnY;
-        }
-
-        final portal = PortalZone(
-          position: Vector2(obj.x, obj.y),
-          size: Vector2(obj.width, obj.height),
-          targetMap: targetMap,
-          spawnX: spawnX,
-          spawnY: spawnY,
-          isLocked: obj.properties.getValue<bool>('locked') ?? false,
-          lockMessage: obj.properties.getValue<String>('lockMessage'),
-          minScene: obj.properties.getValue<int>('minScene'),
-          maxScene: obj.properties.getValue<int>('maxScene'),
-        );
-        if (portal.isLocked &&
-            (storyFlags.contains('has_basement_key') ||
-                (portal.targetMap == 'elevator.tmx' &&
-                    storyFlags.contains('has_hamza_report')))) {
-          portal.isLocked = false;
-        }
-        await world.add(portal);
+      // The story can temporarily send a portal somewhere else (see
+      // StoryScript.portalRedirects).
+      final redirect = redirectPortal(currentMapFile, targetMap);
+      if (redirect != null) {
+        targetMap = redirect.targetMap;
+        spawnX = redirect.spawnX;
+        spawnY = redirect.spawnY;
       }
+
+      final portal = PortalZone(
+        position: Vector2(obj.x, obj.y),
+        size: Vector2(obj.width, obj.height),
+        targetMap: targetMap,
+        spawnX: spawnX,
+        spawnY: spawnY,
+        isLocked: obj.properties.getValue<bool>('locked') ?? false,
+        lockMessage: obj.properties.getValue<String>('lockMessage'),
+        minScene: obj.properties.getValue<int>('minScene'),
+        maxScene: obj.properties.getValue<int>('maxScene'),
+      );
+      if (portal.isLocked &&
+          (storyFlags.contains('has_basement_key') ||
+              (portal.targetMap == 'elevator.tmx' &&
+                  storyFlags.contains('has_hamza_report')))) {
+        portal.isLocked = false;
+      }
+      await world.add(portal);
     }
   }
 
@@ -415,8 +417,10 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
             'activeScene=$activeScene but currentScene=$currentScene');
         continue;
       }
+      // How far past the object's edge the player can stand and still interact.
+      final reach = (obj.properties.getValue<num>('reach') ?? 6).toDouble();
       debugPrint('[interactables] spawned "${obj.name}" dialogueId="$dialogueId" '
-          'at ${obj.x},${obj.y} size ${obj.width}x${obj.height}');
+          'at ${obj.x},${obj.y} size ${obj.width}x${obj.height} reach=$reach');
       final autoTrigger = obj.properties.getValue<bool>('autoTrigger') ?? false;
       final spriteName = obj.properties.getValue<String>('sprite') ?? '';
 
@@ -424,8 +428,8 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         InteractableZone(
           dialogueId: dialogueId,
           autoTrigger: autoTrigger,
-          position: Vector2(obj.x - 6, obj.y - 6),
-          size: Vector2(obj.width + 12, obj.height + 12),
+          position: Vector2(obj.x - reach, obj.y - reach),
+          size: Vector2(obj.width + reach * 2, obj.height + reach * 2),
         ),
       );
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="12" nextobjectid="52">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="25" height="20" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="55">
  <tileset firstgid="1" source="classic_furnitureset.tsx"/>
  <tileset firstgid="122" source="Office_Walls_32x32.tsx"/>
  <tileset firstgid="304" source="fancy_mansion_room_door_tiles.tsx"/>
@@ -145,7 +145,7 @@
     <property name="lockMessage" value=""/>
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
-    <property name="minScene" type="int" value="0"/>
+    <property name="minScene" type="int" value="12"/>
     <property name="spawnX" type="float" value="578"/>
     <property name="spawnY" type="float" value="353"/>
     <property name="targetMap" value="friend_house_first.tmx"/>
@@ -153,10 +153,10 @@
   </object>
   <object id="49" x="608.102" y="607.26" width="58.9573" height="13.476">
    <properties>
-    <property name="lockMessage" value=""/>
+    <property name="lockMessage" value="I cant leave yet..."/>
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
-    <property name="minScene" type="int" value="0"/>
+    <property name="minScene" type="int" value="14"/>
     <property name="spawnX" type="float" value="976"/>
     <property name="spawnY" type="float" value="323"/>
     <property name="targetMap" value="road_five.tmx"/>
@@ -164,10 +164,10 @@
   </object>
   <object id="51" x="609.787" y="39.5856" width="28.6364" height="32.8476">
    <properties>
-    <property name="lockMessage" value=""/>
+    <property name="lockMessage" value="Lock'ed."/>
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
-    <property name="minScene" type="int" value="0"/>
+    <property name="minScene" type="int" value="13"/>
     <property name="spawnX" type="float" value="803"/>
     <property name="spawnY" type="float" value="985"/>
     <property name="targetMap" value="friend_house_basement.tmx"/>
@@ -213,5 +213,13 @@
   <object id="43" x="202.982" y="412.701" width="16.8449" height="17.6872"/>
   <object id="44" x="135.602" y="549.987" width="17.6872" height="16.8449"/>
   <object id="46" x="197.086" y="543.249" width="22.7407" height="20.2139"/>
+ </objectgroup>
+ <objectgroup id="12" name="Lights">
+  <object id="52" x="81.698" y="34.5321">
+   <ellipse/>
+  </object>
+  <object id="54" x="438.811" y="566.832">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

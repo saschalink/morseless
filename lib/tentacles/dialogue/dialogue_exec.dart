@@ -34,6 +34,7 @@ class MorselessDialogueExec extends MorselessGame {
       images.load('receptiongrid.png'),
       FlameAudio.audioCache.load('jumpscare.wav'),
     ]);
+    await add(ambience); // snow / darkness / lights / footsteps controller
     startSceneOneSequence();
   }
 

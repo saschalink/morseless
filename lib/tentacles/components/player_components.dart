@@ -24,7 +24,7 @@ enum FacingDirection { right, up, left, down }
 class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
     with HasGameRef<MorselessGame>, CollisionCallbacks, KeyboardHandler {
   bool canMove = true;
-  final double speed = 90.0;
+  final double speed = 300.0;
   Vector2 moveDirection = Vector2.zero();
   Vector2 _lastValidPosition = Vector2.zero();
   DateTime _lastLockMessage = DateTime.fromMillisecondsSinceEpoch(0);
@@ -220,7 +220,19 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
 
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    // F3 = show/hide interaction zones (green/orange) and walls (red)
+    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.f3) {
+      InteractableZone.showDebug = !InteractableZone.showDebug;
+      WallHitbox.showDebug = InteractableZone.showDebug;
+      return true;
+    }
+
     if (!canMove) {
+      if (event is KeyDownEvent &&
+          (event.logicalKey == LogicalKeyboardKey.keyE ||
+              event.logicalKey == LogicalKeyboardKey.space)) {
+        debugPrint('[input] E ignored: player.canMove is false');
+      }
       moveDirection = Vector2.zero();
       return false;
     }
@@ -254,6 +266,8 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
         (event.logicalKey == LogicalKeyboardKey.keyE ||
             event.logicalKey == LogicalKeyboardKey.space)) {
       final interactable = gameRef.nearbyPrompt.value;
+      debugPrint('[input] E | near=${interactable?.dialogueId} '
+          'canInteractNow=${gameRef.canInteractNow}');
       if (interactable != null) {
         gameRef.interact(interactable.dialogueId);
       }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="8" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="10">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="8" height="8" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="11">
  <tileset firstgid="1" source="PAVEMENT.tsx"/>
  <tileset firstgid="2" source="Office_Walls_32x32.tsx"/>
  <tileset firstgid="184" source="classic_furnitureset.tsx"/>
@@ -69,5 +69,10 @@
   <object id="6" x="-4.50535" y="249.671" width="100.244" height="22.9022"/>
   <object id="7" x="94.6124" y="254.928" width="66.0785" height="12.7652"/>
   <object id="8" x="159.189" y="251.173" width="96.1141" height="18.0214"/>
+ </objectgroup>
+ <objectgroup id="7" name="Lights">
+  <object id="10" x="129.904" y="137.413">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

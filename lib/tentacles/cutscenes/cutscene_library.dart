@@ -7,41 +7,8 @@ import 'cutscene_stage.dart';
 const double _gy = 0.05;
 Alignment _at(double x, [double dy = 0]) => Alignment(x, _gy + dy);
 
-class MapCutsceneTrigger {
-  const MapCutsceneTrigger({
-    required this.map,
-    required this.scene,
-    required this.cutsceneId,
-    this.requiresFlag,
-  });
-
-  final String map;
-  final int scene;
-  final String cutsceneId;
-  final String? requiresFlag;
-}
-
 class CutsceneLibrary {
-  static const List<MapCutsceneTrigger> mapTriggers = [
-    MapCutsceneTrigger(
-        map: 'elevator.tmx',
-        scene: 3,
-        requiresFlag: 'has_hamza_report',
-        cutsceneId: 'leave_office_monologue'),
-    MapCutsceneTrigger(map: 'cafe.tmx', scene: 4, cutsceneId: 'cafe_hadel'),
-    MapCutsceneTrigger(
-        map: 'outside_house.tmx', scene: 5, cutsceneId: 'walk_home_paranoia'),
-    MapCutsceneTrigger(
-        map: 'outside_office.tmx', scene: 10, cutsceneId: 'paranoia_street'),
-    MapCutsceneTrigger(
-        map: 'basement.tmx', scene: 13, cutsceneId: 'hostages_locked'),
-  ];
 
-  static const Map<String, String> interactCutscenes = {
-    'scene6_bed_sleep': 'dream_bank',
-    'scene9_desk_investigate': 'research_hadel',
-    'scene14_sleep_ending': 'sleep_ending',
-  };
 
   static final Map<String, CutsceneDef> all = {
     for (final d in [
@@ -140,6 +107,8 @@ class CutsceneLibrary {
     fadeIn(ms: 700),
     wait(500),
     say('scene9_research'),
+    wait(500),
+    say('scene9_research_completed'),
     fadeOut(ms: 600),
     caption('...LATER'),
     fadeIn(ms: 300),

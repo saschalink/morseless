@@ -137,6 +137,15 @@ class StoryScript {
       repeatable: true,
     ),
 
+    // 6f. fridge on the morning after the dream
+    StoryBeat(
+      id: 'fridge_morning',
+      interact: 'fridge_home',
+      scene: 8,
+      dialogue: 'scene8_fridge_empty',
+      repeatable: true,
+    ),
+
     // ---- Scene 8: next morning, back at work ----
     StoryBeat(
       id: 'reception_morning',
@@ -233,8 +242,8 @@ class StoryScript {
       map: 'elevator.tmx',
       fromTarget: 'reception.tmx', // the portal's targetMap in Tiled
       toMap: 'office_place.tmx',
-      spawnX: 297,
-      spawnY: 351,
+      spawnX: 64, // just right of the office elevator door
+      spawnY: 170,
       minScene: 9,
       maxScene: 9,
       forbids: ['arrived_at_work'],

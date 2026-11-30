@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="6" nextobjectid="43">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="50" height="40" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="82">
  <tileset firstgid="1" source="snow_nature_tileset.tsx"/>
  <tileset firstgid="131" source="Tilemap.tsx"/>
  <tileset firstgid="1571" source="Office_BuildingTiles_32x32.tsx"/>
@@ -183,5 +183,128 @@
   <object id="33" x="1187.02" y="81.7068" width="24.966" height="24.966"/>
   <object id="38" x="1450.3" y="-29.5052" width="183.84" height="22.6963"/>
   <object id="39" x="1620.52" y="-18.1571" width="18.1571" height="254.199"/>
+ </objectgroup>
+ <objectgroup id="6" name="Lights">
+  <object id="43" x="660.463" y="379.029">
+   <properties>
+    <property name="color" value="#FFC66E"/>
+    <property name="intensity" type="float" value="0.8"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="44" x="79.4371" y="533.364">
+   <ellipse/>
+  </object>
+  <object id="45" x="74.8979" y="1075.81">
+   <ellipse/>
+  </object>
+  <object id="46" x="535.633" y="601.453">
+   <ellipse/>
+  </object>
+  <object id="47" x="594.644" y="1053.11">
+   <ellipse/>
+  </object>
+  <object id="48" x="948.706" y="758.057">
+   <ellipse/>
+  </object>
+  <object id="49" x="1005.45" y="960.054">
+   <ellipse/>
+  </object>
+  <object id="50" x="1420.79" y="542.442">
+   <ellipse/>
+  </object>
+  <object id="51" x="1593.28" y="333.636">
+   <ellipse/>
+  </object>
+  <object id="52" x="1529.73" y="871.539">
+   <ellipse/>
+  </object>
+  <object id="53" x="1516.11" y="574.217" height="2.26963">
+   <ellipse/>
+  </object>
+  <object id="54" x="1171.13" y="90.7853">
+   <ellipse/>
+  </object>
+  <object id="55" x="1053.11" y="124.83">
+   <ellipse/>
+  </object>
+  <object id="56" x="853.382" y="108.942">
+   <ellipse/>
+  </object>
+  <object id="57" x="721.743" y="102.133">
+   <ellipse/>
+  </object>
+  <object id="58" x="642.306" y="106.673">
+   <ellipse/>
+  </object>
+  <object id="59" x="494.78" y="108.942">
+   <ellipse/>
+  </object>
+  <object id="60" x="742.17" y="249.66">
+   <ellipse/>
+  </object>
+  <object id="61" x="805.719" y="254.199">
+   <ellipse/>
+  </object>
+  <object id="62" x="1025.87" y="249.66">
+   <ellipse/>
+  </object>
+  <object id="63" x="1091.69" y="1609.17" width="140.717" height="18.1571">
+   <ellipse/>
+  </object>
+  <object id="64" x="342.714" y="127.099">
+   <ellipse/>
+  </object>
+  <object id="65" x="102.133" y="104.403">
+   <ellipse/>
+  </object>
+  <object id="66" x="342.714" y="242.851">
+   <ellipse/>
+  </object>
+  <object id="67" x="124.83" y="265.547">
+   <ellipse/>
+  </object>
+  <object id="68" x="413.073" y="760.327">
+   <ellipse/>
+  </object>
+  <object id="69" x="329.097" y="755.788">
+   <ellipse/>
+  </object>
+  <object id="70" x="224.694" y="755.788">
+   <ellipse/>
+  </object>
+  <object id="71" x="129.369" y="753.518">
+   <ellipse/>
+  </object>
+  <object id="72" x="671.811" y="773.945">
+   <ellipse/>
+  </object>
+  <object id="73" x="767.136" y="769.405">
+   <ellipse/>
+  </object>
+  <object id="74" x="887.426" y="773.945">
+   <ellipse/>
+  </object>
+  <object id="75" x="154.335" y="1003.18">
+   <ellipse/>
+  </object>
+  <object id="76" x="458.466" y="998.638">
+   <ellipse/>
+  </object>
+  <object id="77" x="240.581" y="996.369">
+   <ellipse/>
+  </object>
+  <object id="78" x="531.094" y="1000.91">
+   <ellipse/>
+  </object>
+  <object id="79" x="726.282" y="987.29" width="2.26963">
+   <ellipse/>
+  </object>
+  <object id="80" x="835.225" y="994.099">
+   <ellipse/>
+  </object>
+  <object id="81" x="966.863" y="998.638" height="2.26963">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

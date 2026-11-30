@@ -234,10 +234,9 @@ extension CutscenePlayer on MorselessGame {
       debugPrint('Cutscene "${def.id}" failed: $e\n$st');
     } finally {
       overlays.remove('CutsceneStageOverlay');
-      overlays.remove('DialogueOverlay');
-      activeDialogue.value = null;
       cutsceneStage.reset();
       isCutsceneActive = false;
+      cancelDialogue(); // closes any open dialogue and re-enables interaction
       player.canMove = true;
     }
   }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="50" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="36">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="50" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="45">
  <tileset firstgid="1" source="snow_nature_tileset.tsx"/>
  <tileset firstgid="131" source="Tilemap.tsx"/>
  <tileset firstgid="1571" source="makeshift_room_door_tiles.tsx"/>
@@ -171,5 +171,34 @@
   <object id="30" x="1047.79" y="-55.341" width="413.213" height="49.8069"/>
   <object id="34" x="162.334" y="348.648" width="284.084" height="239.811"/>
   <object id="35" x="544.186" y="352.338" width="289.618" height="234.277"/>
+ </objectgroup>
+ <objectgroup id="7" name="Lights">
+  <object id="36" x="889.145" y="208.451">
+   <ellipse/>
+  </object>
+  <object id="37" x="492.535" y="204.762">
+   <ellipse/>
+  </object>
+  <object id="38" x="180.781" y="191.849">
+   <ellipse/>
+  </object>
+  <object id="39" x="306.22" y="557.099">
+   <ellipse/>
+  </object>
+  <object id="40" x="658.558" y="564.478">
+   <ellipse/>
+  </object>
+  <object id="41" x="1110.51" y="46.1175">
+   <ellipse/>
+  </object>
+  <object id="42" x="1453.62" y="118.061">
+   <ellipse/>
+  </object>
+  <object id="43" x="1401.97" y="839.338" height="1.8447">
+   <ellipse/>
+  </object>
+  <object id="44" x="31.3599" y="501.758">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>
