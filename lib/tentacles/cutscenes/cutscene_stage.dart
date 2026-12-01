@@ -54,6 +54,8 @@ class CutsceneStage extends ChangeNotifier {
   Duration fadeDuration = Duration.zero;
 
   String? flashAsset;
+  SpriteAnimation? flashAnim;
+  bool flashLoop = false;
   bool flashVisible = false;
 
   String? caption;
@@ -75,6 +77,8 @@ class CutsceneStage extends ChangeNotifier {
     fadeDuration = Duration.zero;
     flashVisible = false;
     flashAsset = null;
+    flashAnim = null;
+    flashLoop = false;
     caption = null;
     notifyListeners();
   }

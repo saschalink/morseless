@@ -42,12 +42,10 @@ class CutsceneLibrary {
   static final CutsceneDef leaveOfficeMonologue =
   CutsceneDef('leave_office_monologue', [
     bg(CutsceneBg.officeHall),
-    show(CutsceneSprites.james, at: _at(-1.3), facing: Facing.right),
+    show(CutsceneSprites.james, at: _at(-0.1), facing: Facing.down),
     fadeIn(ms: 600),
-    walkTo('james', _at(-0.1), ms: 1800, endFacing: Facing.down),
     wait(300),
     say('scene2_leave_office'),
-    walkTo('james', _at(1.4), ms: 2000),
     fadeOut(ms: 500),
   ]);
 
@@ -66,7 +64,6 @@ class CutsceneLibrary {
     bg(CutsceneBg.streetNight),
     show(CutsceneSprites.james, at: _at(-1.3), facing: Facing.right),
     fadeIn(ms: 900),
-    walkTo('james', _at(0), ms: 3200, endFacing: Facing.down),
     wait(700),
     fx(CutsceneEffect.paranoia),
     sfx('heartbeat.wav'),
@@ -77,12 +74,14 @@ class CutsceneLibrary {
   ]);
 
   static final CutsceneDef dreamBank = CutsceneDef('dream_bank', [
+    fadeIn(ms: 2500),
+    wait(600),
     bg(CutsceneBg.bank),
-    show(CutsceneSprites.banker, at: _at(0.6), facing: Facing.left),
+    show(CutsceneSprites.banker, at: _at(0, -0.5), facing: Facing.down),
     fx(CutsceneEffect.flicker),
     fadeIn(ms: 1400),
     show(CutsceneSprites.hadel,
-        at: _at(0.0), facing: Facing.right, fadeMs: 800),
+        at: _at(0.0), facing: Facing.up, fadeMs: 800),
     show(CutsceneSprites.monster,
         at: _at(-0.55), height: 0.55, opacity: 0.8, fadeMs: 1600),
     say('scene6_dream_bank'),
@@ -93,6 +92,8 @@ class CutsceneLibrary {
 
   static final CutsceneDef wakeCommentary = CutsceneDef('wake_commentary', [
     clearActors(),
+    fadeIn(ms: 2500),
+    wait(600),
     bg(CutsceneBg.bedroom),
     fadeIn(ms: 1200),
     wait(600),
@@ -103,7 +104,7 @@ class CutsceneLibrary {
 
   static final CutsceneDef researchHadel = CutsceneDef('research_hadel', [
     bg(CutsceneBg.deskPc),
-    show(CutsceneSprites.james, at: _at(-0.15), facing: Facing.up),
+    show(CutsceneSprites.james, at: _at(0.3), facing: Facing.left),
     fadeIn(ms: 700),
     wait(500),
     say('scene9_research'),
@@ -114,8 +115,8 @@ class CutsceneLibrary {
     fadeIn(ms: 300),
     wait(1500),
     caption(null),
-    show(CutsceneSprites.boss, at: _at(1.5), facing: Facing.left),
-    walkTo('boss', _at(0.45), ms: 1800, endFacing: Facing.left),
+    show(CutsceneSprites.boss, at: _at(0.5, -0.2), facing: Facing.up),
+    walkTo('boss', _at(1.6, -0.3), ms: 1800, endFacing: Facing.down),
     say('scene9_boss_checkin'),
     fadeOut(ms: 600),
   ]);
@@ -138,10 +139,10 @@ class CutsceneLibrary {
     bg(CutsceneBg.basement),
     show(CutsceneSprites.mother, at: _at(-0.55, 0.06), facing: Facing.right),
     show(CutsceneSprites.child,
-        at: _at(-0.68, 0.1), height: 0.3, facing: Facing.right),
+        at: _at(-0.68, 0.05), height: 0.3, facing: Facing.right),
     show(CutsceneSprites.manWithBat, at: _at(0.3), facing: Facing.left),
     fx(CutsceneEffect.flicker),
-    sfx('chain_rattle.wav'),
+    sfx('chains.wav'),
     fadeIn(ms: 1000),
     wait(1200),
     walkTo('man', _at(0.75), ms: 2200, endFacing: Facing.left),
@@ -162,8 +163,9 @@ class CutsceneLibrary {
   static final CutsceneDef darkExplanation = CutsceneDef('dark_explanation', [
     clearActors(),
     clearBg(),
-    show(CutsceneSprites.james, at: _at(0), facing: Facing.down),
+    show(CutsceneSprites.james, at: _at(0), facing: Facing.up),
     darkness(on: true, spot: _at(0, -0.02), radius: 0.3),
+    show(CutsceneSprites.manWithBat, at: _at(0, 0.3), facing: Facing.down),
     fadeIn(ms: 1200),
     darkness(on: true, spot: _at(0, -0.02), radius: 0.12, shrinkMs: 60000),
     say('scene13_explanation'),
@@ -173,22 +175,33 @@ class CutsceneLibrary {
 
   static final CutsceneDef sleepEnding = CutsceneDef('sleep_ending', [
     bg(CutsceneBg.bedroom),
-    show(CutsceneSprites.jamesSleeping, at: _at(0, 0.2), height: 0.18),
     fadeIn(ms: 1800),
     wait(1200),
     say('scene14_sleep_a'),
-    monsterFlash(times: 1, onMs: 90, offMs: 150, sfx: 'jumpscare.wav'),
-    wait(700),
+    monsterFlashSheet(
+      asset: 'jumpscare2.png',
+      columns: 4,
+      rows: 8,
+      stepTime: 0.035,
+      sfx: 'jumpscare2.wav',
+    ),    wait(700),
     say('scene14_sleep_b'),
-    monsterFlash(times: 2, onMs: 80, offMs: 100, sfx: 'jumpscare.wav'),
-    wait(500),
+    monsterFlashSheet(
+      asset: 'jumpscare2.png',
+      columns: 4,
+      rows: 8,
+      stepTime: 0.035,
+      sfx: 'jumpscare2.wav',
+    ),    wait(500),
     say('scene14_sleep_c'),
-    monsterFlash(times: 4, onMs: 60, offMs: 60, sfx: 'jumpscare.wav'),
+    monsterFlash(times: 4, onMs: 60, offMs: 60, sfx: 'jumpscare2.wav'),
     fadeOut(ms: 400),
     caption('MORSELESS'),
     wait(3500),
-    act((c) async => c.game.storyFlags.add('game_complete')),
-    caption(null),
+    act((c) async {
+      c.game.storyFlags.add('game_complete');
+      c.game.showEndingScreen.value = true;
+    }),
   ]);
 }
 

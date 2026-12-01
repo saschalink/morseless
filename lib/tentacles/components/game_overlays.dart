@@ -7,6 +7,7 @@ import '../cutscenes/cutscene_overlay.dart';
 import '../dialogue/dialogue_model.dart';
 import '../dialogue/dialogue_styles.dart';
 import '../morseless_game.dart';
+import 'ending_screen.dart';
 
 
 class MorselessGameScreen extends StatefulWidget {
@@ -31,7 +32,10 @@ class _MorselessGameScreenState extends State<MorselessGameScreen> {
       canPop: false,
       child: Scaffold(
         backgroundColor: Colors.black,
-        body: GameWidget<MorselessGame>(
+        body: Stack(
+          fit: StackFit.expand,
+          children: [
+          GameWidget<MorselessGame>(
           game: _game,
           overlayBuilderMap: {
             'TransitionOverlay': (context, game) {
@@ -300,6 +304,21 @@ class _MorselessGameScreenState extends State<MorselessGameScreen> {
               );
             },
           },
+        ),
+            ValueListenableBuilder<bool>(
+              valueListenable: _game.showEndingScreen,
+              builder: (context, show, _) {
+                return IgnorePointer(
+                  ignoring: !show,
+                  child: AnimatedOpacity(
+                    opacity: show ? 1.0 : 0.0,
+                    duration: const Duration(milliseconds: 1200),
+                    child: show ? const EndingScreen() : const SizedBox.shrink(),
+                  ),
+                );
+              },
+            ),
+          ],
         ),
       ),
     );

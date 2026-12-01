@@ -4,10 +4,14 @@ class CutsceneDialogue {
   static final Map<String, List<DialogueLine>> scripts = {
     'scene2_leave_office': [
       DialogueLine(
-          speaker: 'James', text: "An early leave. I can't remember the last time."),
+          speaker: 'James', text: "An early leave."),
+      DialogueLine(
+          speaker: 'James', text: "I can't remember the last time."),
       DialogueLine(
           speaker: 'James',
-          text: "Hadel's probably at the cafe by now... I should go and see him."),
+          text: "Hadel's probably at the cafe by now..."),
+      DialogueLine(
+          speaker: 'James', text: " I should go and see him."),
       DialogueLine(
           speaker: 'James',
           text: "Hope hes paying, i dont have anything right now."),
@@ -16,12 +20,21 @@ class CutsceneDialogue {
     'scene6_bed_hungry': [
       DialogueLine(
           speaker: 'James',
-          text: "I haven't eaten all day... I should check the fridge before I try to sleep."),
+          text: "I haven't eaten all day..."),
+      DialogueLine(
+          speaker: 'James',
+          text: "I should check the fridge before I try to sleep."),
+      DialogueLine(
+          speaker: 'James',
+          text: "I gotta have atleast a morsel of food."),
     ],
     'scene6_fridge_early': [
       DialogueLine(
           speaker: 'James',
-          text: "I'm too tired to think about food. Maybe I should lie down first."),
+          text: "I'm too tired to think about food."),
+      DialogueLine(
+          speaker: 'James',
+          text: "Maybe I should lie down first."),
     ],
     'scene6_bed_notyet': [
       DialogueLine(speaker: 'James', text: "My stomach won't let me sleep. Fridge first."),
@@ -30,53 +43,118 @@ class CutsceneDialogue {
     'scene4_cafe_hadel': [
       DialogueLine(
           speaker: 'Hadel',
-          text: "How's everything been, it's been a week since we met."),
+          text: "How's everything been?"),
+      DialogueLine(
+          speaker: 'Hadel',
+          text: "It's been a week since we met."),
       DialogueLine(
           speaker: 'James',
           text:
-          'Things have been getting a little more difficult, but life is life.'),
-      DialogueLine(
-          speaker: 'Hadel',
-          text:
-          "Yeah, I've got some stuff to share too. Work has been a little hectic, a lot going on back at my workplace."),
-      DialogueLine(
-          speaker: 'Hadel',
-          text:
-          'We signed with multiple agencies and now the workload is beyond our capabilities. Even HR is thinking of hiring more, but the boss said no.'),
+          'Things have been... alright.'),
       DialogueLine(
           speaker: 'James',
-          text: "Well for us it's been smooth sailing, at work at least."),
+          text:
+          'You know how it is.'),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          'Working your backside off to make some money.'),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Yeah, I've got some stuff to share too."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Work has been a pain in my backside."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Like literally."),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "The hell does bro mean?"),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          'We signed with multiple agencies at work.'),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          'So we are basically in the trenches.'),
+      DialogueLine(
+          speaker: 'James',
+          text: "Your boss sounds horrendous."),
       DialogueLine(speaker: 'Hadel', text: 'How come?'),
       DialogueLine(
           speaker: 'James',
           text:
-          'My loan interest has increased, it looks virtually impossible to pay it off.'),
+          'My boss is usually pretty lenient and understanding.'),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          'Doesnt change how i have practically nothing to my name though.'),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          'The interest on my loan has increased.'),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          'I dont think ill ever have any stability Hadel.'),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "It's not that bad, my interest had also increased slightly, I've been struggling to eat regular food, not a morsel. Also, the food bank might close down due to lack of funding in their small town, so we might have to travel much further now to get their food parcels, which are measly on their own."),
+          "It's not that bad... I, I mean, my interest had also increased slightly."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "I've been struggling to eat even a morsel."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Also, the food bank we always drive to might close down due to lack of funding in their small town."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "We might gotta lowkey go to a drive to a completely different city every week."),
+      DialogueLine(
+          speaker: 'James', text: "Have you ever considered giving up?"),
+      DialogueLine(
+          speaker: 'James', text: "Is it even worth it?"),
       DialogueLine(
           speaker: 'James', text: "There's nowhere to turn for help anymore."),
       DialogueLine(
-          speaker: 'Hadel', text: 'Every tunnel will always have an exit.'),
+          speaker: 'Hadel', text: 'Dont be like that James.'),
+      DialogueLine(
+          speaker: 'Hadel', text: 'Every tunnel, will always have an exit.'),
       DialogueLine(
           speaker: 'James',
-          text: "Without you, I'd be unable to continue forwards."),
+          text: "I guess your right."),
+      DialogueLine(
+          speaker: 'James',
+          text: "I dont know how much more i can bear."),
+      DialogueLine(
+          speaker: 'James',
+          text: "Life is morseless to everyone."),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "It's mutual, and if your landlord kicks you out, you can temporarily stay at my place."),
+          "Hey look, if your landlord kicks you out, you can temporarily stay at my place."),
       DialogueLine(
-          speaker: 'James', text: 'I have no idea where you live.'),
+          speaker: 'James', text: 'I have no idea where you live bruh.'),
       DialogueLine(
           speaker: 'Hadel',
           text:
           "Let's hope I don't have to tell you. Have you finished your coffee?"),
       DialogueLine(speaker: 'James', text: 'Yes.'),
-      DialogueLine(speaker: 'Hadel', text: 'Keep hope in its absence.'),
+      DialogueLine(speaker: 'Hadel', text: 'Its on me.'),
+      DialogueLine(speaker: 'James', text: 'Youve always had my back man, appreciate you.'),
+      DialogueLine(speaker: 'James', text: 'Ill head out first bro, see ya.'),
       DialogueLine(
         speaker: 'James',
-        text: 'Same to you.',
+        text: 'You too bruh.',
         setFlag: 'cafe_complete',
         setScene: 5,
       ),
@@ -93,7 +171,11 @@ class CutsceneDialogue {
       DialogueLine(
           speaker: 'James',
           text:
-          "I can't get this out of my head, it's been bothering me for so long."),
+          "I can't get this out of my head! it's been bothering me for so long."),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "It's been bothering me for so long."),
       DialogueLine(speaker: 'James', text: 'Should I be getting worried?'),
       DialogueLine(
           speaker: 'James',
@@ -106,11 +188,23 @@ class CutsceneDialogue {
       DialogueLine(
           speaker: 'James',
           text:
-          "It's probably just a weird sleep paralysis demon thing, without the sleep paralysis."),
+          "It's probably just a weird sleep paralysis demon thing."),
       DialogueLine(
           speaker: 'James',
           text:
-          "That dream couldn't possibly mean I'd get chased, right?"),
+          "Without the sleep paralysis."),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "That dream couldn't possibly mean anything, right?"),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "Right?"),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "Talking to myself is probably a issue in and of itself."),
       DialogueLine(
         speaker: 'James',
         text:
@@ -129,11 +223,20 @@ class CutsceneDialogue {
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "That's a lot of money, haha, here it is. I already requested for his interest to be raised, he's on his last legs haha."),
+          "That's a lot of money, haha, here it is."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "I already requested for his interest to be raised, he's on his last legs haha."),
       DialogueLine(
         speaker: 'Hadel',
         text:
-        "Could you guys try to keep it constant for a while? Another rise and I won't be able to keep up.",
+        "Could you guys try to keep it constant for a while?",
+      ),
+      DialogueLine(
+        speaker: 'Hadel',
+        text:
+        "Another rise and I won't be able to keep up.",
         setScene: 7,
       ),
     ],
@@ -148,7 +251,10 @@ class CutsceneDialogue {
           'I worked so hard though, how could he just use my money like that?'),
       DialogueLine(
           speaker: 'James',
-          text: 'I trusted him. Can I really not trust anyone anymore?'),
+          text: 'I trusted him.'),
+      DialogueLine(
+          speaker: 'James',
+          text: 'Can I really not trust anyone anymore?'),
       DialogueLine(
         speaker: 'James',
         text: "It's just a dream James, just a dream.",
@@ -182,10 +288,21 @@ class CutsceneDialogue {
           'It was just a dream probably. But... it wouldn’t hurt to check.'),
       DialogueLine(
           speaker: 'James',
-          text: "You never know what's behind the eyes of the treacherous."),
+          text:
+          'Damn im a terrible friend.'),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          'Alright so lets see, hm...'),
+      DialogueLine(
+          speaker: 'James',
+          text: "These are all the records of where hes lived..."),
     ],
 
     'scene9_research_completed': [
+      DialogueLine(
+          speaker: 'James',
+          text: "Found it!"),
       DialogueLine(
           speaker: 'James',
           text: "That's... not that far actually. I'll head to his after work."),

@@ -1,10 +1,7 @@
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
-import '../dialogue/dialogue_model.dart';
-import '../dialogue/dialogue_repository.dart';
 import '../morseless_game.dart';
 
 /// Invisible wall. Press F3 in game to draw it (red outline).
@@ -56,13 +53,17 @@ class PortalZone extends PositionComponent {
   /// [minScene]..[maxScene] (0 or empty = no limit on that side).
   bool canEnter(MorselessGame game) {
     if (isLocked) return false;
-    if (minScene != null && minScene! > 0 && game.currentScene < minScene!) return false;
-    if (maxScene != null && maxScene! > 0 && game.currentScene > maxScene!) return false;
+    if (minScene != null && minScene! > 0 && game.currentScene < minScene!) {
+      return false;
+    }
+    if (maxScene != null && maxScene! > 0 && game.currentScene > maxScene!) {
+      return false;
+    }
     return true;
   }
 }
 
-/// Press F3 in game to draw it: green = press E, orange = autoTrigger.
+/// Triggered when the player collides with this zone.
 class InteractableZone extends PositionComponent {
   static bool showDebug = false;
 
@@ -86,7 +87,8 @@ class InteractableZone extends PositionComponent {
     final r = Rect.fromLTWH(0, 0, size.x, size.y);
     canvas.drawRect(
       r,
-      Paint()..color = (autoTrigger ? Colors.orange : Colors.green).withOpacity(0.25),
+      Paint()
+        ..color = (autoTrigger ? Colors.orange : Colors.green).withOpacity(0.25),
     );
     canvas.drawRect(
       r,

@@ -22,7 +22,7 @@ class Footsteps {
   // If walking_in_snow_3.mp3 is a single footstep, change to:
   // Footsteps(['walking_in_snow_3.mp3'], interval: 0.36, volume: 0.7)
   static const snow =
-  Footsteps(['walking_in_snow_3.mp3'], loop: true, volume: 0.7);
+  Footsteps(['walking_in_snow_three.mp3'], loop: true, volume: 0.7);
 
   // Add these files when you have them (missing files are logged once, no crash)
   static const wood = Footsteps(
@@ -127,15 +127,15 @@ class AmbienceTable {
   static const List<String> outside = ['outside_*', 'road_*', 'schop_one'];
 
   static const snowyDusk = MapAmbience(
-    snow: 0.7,
+    snow: 0.85,
     wind: 0.3,
-    darkness: 0.25,
+    darkness: 0.65,
     footsteps: Footsteps.snow,
   );
   static const snowyNight = MapAmbience(
-    snow: 0.85,
+    snow: 0.95,
     wind: 0.5,
-    darkness: 0.6,
+    darkness: 0.8,
     playerLight: 80,
     footsteps: Footsteps.snow,
     // ambientLoop: 'wind_loop.mp3',   // optional, add the file first

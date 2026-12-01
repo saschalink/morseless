@@ -1,20 +1,23 @@
+import 'dart:async';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
-import 'dart:async';
 import 'package:flame/game.dart';
 import 'package:flame_audio/flame_audio.dart';
 import 'package:flame_tiled/flame_tiled.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:morseless/tentacles/components/world_components.dart';
 import 'package:morseless/tentacles/dialogue/dialogue_model.dart';
 import 'package:morseless/tentacles/dialogue/dialogue_repository.dart';
-import 'package:morseless/tentacles/components/world_components.dart';
 
-import 'components/player_components.dart';
 import 'ambience/ambience_controller.dart';
+import 'components/objective_arrow.dart';
+import 'components/player_components.dart';
 import 'cutscenes/cutscene_stage.dart';
+import 'story/story_script.dart';
 
-class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHandlerComponents {
+class MorselessGame extends FlameGame
+    with HasCollisionDetection, HasKeyboardHandlerComponents {
   TiledComponent? currentMap;
   late PlayerComponent player;
 
@@ -22,12 +25,16 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
   final Set<String> storyFlags = {};
 
   final ValueNotifier<bool> isTransitioning = ValueNotifier(false);
-  final ValueNotifier<SpriteAnimation?> activeJumpscareAnimation = ValueNotifier(null);
+  final ValueNotifier<SpriteAnimation?> activeJumpscareAnimation =
+  ValueNotifier(null);
   final ValueNotifier<DialogueLine?> activeDialogue = ValueNotifier(null);
   final ValueNotifier<String?> activeJumpscare = ValueNotifier(null);
   final ValueNotifier<InteractableZone?> nearbyPrompt = ValueNotifier(null);
-  final ValueNotifier<SpriteAnimation?> activeCutsceneAnimation = ValueNotifier(null);
-  final ValueNotifier<SpriteAnimation?> activeCutsceneCharacter = ValueNotifier(null);
+  final ValueNotifier<SpriteAnimation?> activeCutsceneAnimation =
+  ValueNotifier(null);
+  final ValueNotifier<SpriteAnimation?> activeCutsceneCharacter =
+  ValueNotifier(null);
+  final ValueNotifier<bool> showEndingScreen = ValueNotifier(false);
 
   final CutsceneStage cutsceneStage = CutsceneStage();
   final AmbienceController ambience = AmbienceController();
@@ -38,6 +45,7 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
 
   Future<void> onMapLoaded(String mapFileName) async {}
   Future<void> onMapReady(String mapFileName) async {}
+  Future<void> startSceneOneSequence() async {}
 
   String currentMapFile = '';
   PortalRedirect? redirectPortal(String map, String targetMap) => null;
@@ -58,7 +66,26 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
 
   void interact(String dialogueId) {
     if (!canInteractNow) return;
-    startDialogue(DialogueRepository.getDialogue(dialogueId));
+    final resolvedId = _resolveDialogueIdForState(dialogueId);
+    startDialogue(DialogueRepository.getDialogue(resolvedId));
+  }
+
+  String _resolveDialogueIdForState(String dialogueId) {
+    if (currentScene >= 9) {
+      switch (dialogueId) {
+        case 'scene2_boss':
+          return 'scene9_boss';
+        case 'scene2_sara':
+          return 'scene9_sara';
+        case 'scene2_hamza':
+          return 'scene9_hamza';
+        case 'scene2_chan':
+          return 'scene9_chan';
+        case 'scene2_mitchell':
+          return 'scene9_mitchell';
+      }
+    }
+    return dialogueId;
   }
 
   Future<void> showDialogueAndWait(String dialogueId,
@@ -120,8 +147,8 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
     if (optionFlag != null) storyFlags.add(optionFlag);
 
     if (branchDialogueId != null) {
-      _dialogueQueue =
-      List<DialogueLine>.from(DialogueRepository.getDialogue(branchDialogueId));
+      _dialogueQueue = List<DialogueLine>.from(
+          DialogueRepository.getDialogue(branchDialogueId));
     }
 
     if (_dialogueQueue.isEmpty) {
@@ -160,14 +187,34 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
       final dest = line.autoTeleport!;
       loadMap(dest.mapName, spawnX: dest.spawnX, spawnY: dest.spawnY);
     }
+    if (line.setFlag == 'hadel_killed') {
+      for (final npc in world.children.whereType<NpcComponent>().toList()) {
+        npc.removeFromParent();
+      }
+      await _spawnDeadHadelSprite(Vector2(320, 505));
+    }
   }
 
-  Future<void> loadMap(String mapFileName, {required double spawnX, required double spawnY}) async {
+  Future<void> loadMap(String mapFileName,
+      {required double spawnX, required double spawnY}) async {
+    final fileName =
+    mapFileName.endsWith('.tmx') ? mapFileName : '$mapFileName.tmx';
+
+    if (currentMapFile.isNotEmpty &&
+        !StoryScript.isMapAllowedForScene(this, fileName)) {
+      startDialogue([
+        DialogueLine(
+          speaker: 'James',
+          text: 'I probably shouldnt go there',
+        ),
+      ]);
+      return;
+    }
+
     isTransitioning.value = true;
     overlays.add('TransitionOverlay');
     await Future.delayed(const Duration(milliseconds: 350));
 
-    final fileName = mapFileName.endsWith('.tmx') ? mapFileName : '$mapFileName.tmx';
     try {
       final loadedMap = await TiledComponent.load(fileName, Vector2.all(32));
 
@@ -182,7 +229,8 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
       await spawnNpcsForMap(fileName);
       await onMapLoaded(fileName);
     } catch (e) {
-      debugPrint('Map "$mapFileName" not found yet ($e). Loading fallback test room.');
+      debugPrint(
+          'Map "$mapFileName" not found yet ($e). Loading fallback test room.');
       world.removeAll(world.children);
       await world.add(RectangleComponent(
         size: Vector2(640, 480),
@@ -192,6 +240,7 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
 
     player = PlayerComponent(position: Vector2(spawnX, spawnY));
     await world.add(player);
+    await world.add(NextObjectiveArrowComponent());
     camera.follow(player);
     camera.viewfinder.zoom = defaultZoom;
 
@@ -203,39 +252,44 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
   }
 
   Future<void> spawnNpcsForMap(String mapName) async {
-    world.children.whereType<NpcComponent>().forEach((npc) => npc.removeFromParent());
+    world.children
+        .whereType<NpcComponent>()
+        .forEach((npc) => npc.removeFromParent());
 
     if (mapName == 'office_place.tmx') {
-      //Sara
       await spawnNpc(
         spriteAsset: 'Characters/Amelia_idle_anim_16x16.png',
         position: Vector2(873, 261),
         dialogueId: 'scene2_sara',
       );
-      //Hamza
       await spawnNpc(
         spriteAsset: 'Characters/Bob_idle_anim_16x16.png',
         position: Vector2(941, 757),
         dialogueId: 'scene2_hamza',
       );
-      //Chan
       await spawnNpc(
         spriteAsset: 'Chan.png',
         position: Vector2(120, 260),
         dialogueId: 'scene2_chan',
       );
-      //Mitchell
       await spawnNpc(
         spriteAsset: 'Mitchell.png',
         position: Vector2(335, 750),
         dialogueId: 'scene2_mitchell',
       );
     }
-    if (mapName == 'cafe.tmx'){
+    if (mapName == 'cafe.tmx') {
       await spawnNpc(
         spriteAsset: 'mother.png',
         position: Vector2(222, 82),
         dialogueId: 'scene4_cafe_mother',
+      );
+    }
+    if (mapName == 'friend_house_ground.tmx' && !storyFlags.contains('hadel_killed')) {
+      await spawnNpc(
+        spriteAsset: 'Characters/Bob_idle_anim_16x16.png',
+        position: Vector2(320, 505),
+        dialogueId: 'scene11_confrontation',
       );
     }
   }
@@ -248,85 +302,6 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         position: Vector2(obj.x, obj.y),
         size: Vector2(obj.width, obj.height),
       ));
-    }
-  }
-
-  Future<void> spawnGridNpc({
-    required String spriteAsset,
-    required Vector2 position,
-    required String dialogueId,
-    required int startCol,
-    required int startRow,
-    int gridCols = 12,
-    int gridRows = 8,
-    int amount = 3,
-    double stepTime = 0.22,
-    bool autoTrigger = false,
-  }) async {
-    await world.addAll([
-      NpcComponent(
-        spriteAsset: spriteAsset,
-        position: position,
-        amount: amount,
-        stepTime: stepTime,
-      ),
-      WallHitbox(
-        position: Vector2(position.x - 8, position.y),
-        size: Vector2(24, 30),
-      ),
-      InteractableZone(
-        dialogueId: dialogueId,
-        autoTrigger: autoTrigger,
-        position: Vector2(position.x - 18, position.y - 18),
-        size: Vector2(36, 36),
-      ),
-    ]);
-  }
-
-  Future<void> _playReceptionEntryJumpscare({
-    required String sheetAsset,
-    String? audioAsset,
-    int frameCount = 48,
-    double stepTime = 0.08,
-    Vector2? frameSize,
-  }) async {
-    try {
-      final sheet = await images.load(sheetAsset);
-      final resolvedFrameSize = frameSize ??
-          Vector2(
-            sheet.width / frameCount,
-            sheet.height.toDouble(),
-          );
-
-      final anim = SpriteAnimation.fromFrameData(
-        sheet,
-        SpriteAnimationData.sequenced(
-          amount: frameCount,
-          amountPerRow: 8,
-          stepTime: stepTime,
-          textureSize: resolvedFrameSize,
-          loop: false,
-        ),
-      );
-
-      activeJumpscareAnimation.value = anim;
-      overlays.add('ReceptionJumpscareOverlay');
-
-      if (audioAsset != null && audioAsset.isNotEmpty) {
-        try {
-          await FlameAudio.play(audioAsset);
-        } catch (_) {
-          debugPrint('Audio "$audioAsset" failed to play.');
-        }
-      }
-
-      final totalDurationMs = (frameCount * stepTime * 1000).round().clamp(250, 5000);
-      await Future.delayed(Duration(milliseconds: totalDurationMs));
-    } catch (e) {
-      debugPrint('Failed to load reception jumpscare sheet "$sheetAsset": $e');
-    } finally {
-      overlays.remove('ReceptionJumpscareOverlay');
-      activeJumpscareAnimation.value = null;
     }
   }
 
@@ -371,8 +346,6 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
       var spawnX = (obj.properties.getValue<num>('spawnX') ?? 100).toDouble();
       var spawnY = (obj.properties.getValue<num>('spawnY') ?? 100).toDouble();
 
-      // The story can temporarily send a portal somewhere else (see
-      // StoryScript.portalRedirects).
       final redirect = redirectPortal(currentMapFile, targetMap);
       if (redirect != null) {
         targetMap = redirect.targetMap;
@@ -417,10 +390,21 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
             'activeScene=$activeScene but currentScene=$currentScene');
         continue;
       }
-      // How far past the object's edge the player can stand and still interact.
+
       final reach = (obj.properties.getValue<num>('reach') ?? 6).toDouble();
-      debugPrint('[interactables] spawned "${obj.name}" dialogueId="$dialogueId" '
-          'at ${obj.x},${obj.y} size ${obj.width}x${obj.height} reach=$reach');
+      var zoneX = obj.x;
+      var zoneY = obj.y;
+      var zoneW = obj.width;
+      var zoneH = obj.height;
+
+      // Move scene9_desk_investigate onto the chair coordinates in office_place.tmx
+      if (dialogueId == 'scene9_desk_investigate') {
+        zoneX = 305.387;
+        zoneY = 357.549;
+        zoneW = 4.74203;
+        zoneH = 8.53566;
+      }
+
       final autoTrigger = obj.properties.getValue<bool>('autoTrigger') ?? false;
       final spriteName = obj.properties.getValue<String>('sprite') ?? '';
 
@@ -428,8 +412,8 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         InteractableZone(
           dialogueId: dialogueId,
           autoTrigger: autoTrigger,
-          position: Vector2(obj.x - reach, obj.y - reach),
-          size: Vector2(obj.width + reach * 2, obj.height + reach * 2),
+          position: Vector2(zoneX - reach, zoneY - reach),
+          size: Vector2(zoneW + reach * 2, zoneH + reach * 2),
         ),
       );
 
@@ -437,12 +421,12 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
         world.add(
           NpcComponent(
             spriteAsset: spriteName.trim(),
-            position: Vector2(obj.x, obj.y - 16),
+            position: Vector2(zoneX, zoneY - 16),
           ),
         );
         world.add(
           WallHitbox(
-            position: Vector2(obj.x + 4, obj.y + 16),
+            position: Vector2(zoneX + 4, zoneY + 16),
             size: Vector2(16, 14),
           ),
         );
@@ -450,8 +434,25 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
     }
   }
 
-  bool isCutsceneActive = false;
+  Future<void> _spawnDeadHadelSprite(Vector2 floorPos) async {
+    try {
+      final img = await images.load('hadel_dead.png');
+      final deadSprite = SpriteComponent(
+        sprite: Sprite(img),
+        position: floorPos,
+        size: Vector2(28, 28),
+        anchor: Anchor.center,
+        priority: 5,
+      )
+        ..angle = 1.5708 // rotated sideways on the floor
+        ..paint = (Paint()..colorFilter = const ColorFilter.mode(Colors.black45, BlendMode.darken));
+      await world.add(deadSprite);
+    } catch (e) {
+      debugPrint('Could not spawn dead Hadel sprite: $e');
+    }
+  }
 
+  bool isCutsceneActive = false;
 
   Future<void> triggerJumpscare({String? imageAsset, String? audioAsset}) async {
     String validAsset = 'FLASH_FALLBACK';
@@ -480,7 +481,8 @@ class MorselessGame extends FlameGame with HasCollisionDetection, HasKeyboardHan
   }
 }
 
-class NpcComponent extends SpriteAnimationComponent with HasGameRef<MorselessGame> {
+class NpcComponent extends SpriteAnimationComponent
+    with HasGameRef<MorselessGame> {
   final String spriteAsset;
   final int amount;
   final double stepTime;

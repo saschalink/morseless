@@ -43,11 +43,23 @@ class CutsceneStageOverlay extends StatelessWidget {
                     ),
                   ),
                 ),
-              if (stage.flashVisible && stage.flashAsset != null)
+              if (stage.flashVisible &&
+                  (stage.flashAnim != null || stage.flashAsset != null))
                 Positioned.fill(
                   child: ColoredBox(
                     color: Colors.black,
-                    child: Image.asset(
+                    child: stage.flashAnim != null
+                        ? Center(
+                      child: SizedBox(
+                        width: 650,
+                        height: 500,
+                        child: SpriteAnimationWidget(
+                          animation: stage.flashAnim!,
+                          animationTicker: stage.flashAnim!.createTicker(),
+                        ),
+                      ),
+                    )
+                        : Image.asset(
                       'assets/images/${stage.flashAsset}',
                       fit: BoxFit.contain,
                       filterQuality: FilterQuality.none,
@@ -226,17 +238,22 @@ class _FxHostState extends State<_FxHost> with SingleTickerProviderStateMixin {
         final paranoia = widget.effect == CutsceneEffect.paranoia;
         final active = widget.effect != CutsceneEffect.none;
 
+        // Violent high-frequency shake + jitter during paranoia
         final shake = paranoia
             ? Offset(
-          math.sin(t * 23) * 3 + (_rng.nextDouble() - 0.5) * 3,
-          math.cos(t * 31) * 2.5 + (_rng.nextDouble() - 0.5) * 3,
+          math.sin(t * 47) * 14 + (_rng.nextDouble() - 0.5) * 18,
+          math.cos(t * 53) * 12 + (_rng.nextDouble() - 0.5) * 18,
         )
             : Offset.zero;
         final pulse = (math.sin(t * 3) + 1) / 2;
 
+        // Heavy darkening during paranoia; intermittent bursts of jumpscare.png
         double dim = 0;
+        bool showParanoiaJumpscare = false;
         if (paranoia) {
-          dim = _rng.nextDouble() < 0.02 ? 0.5 : 0;
+          final burst = (math.sin(t * 19) * math.cos(t * 29)).abs();
+          showParanoiaJumpscare = burst > 0.68 || _rng.nextDouble() < 0.08;
+          dim = showParanoiaJumpscare ? 0.35 : 0.78 + (0.14 * pulse);
         } else if (active) {
           dim = (math.sin(t * 40) * math.sin(t * 17)) > 0.8 ? 0.65 : 0.1;
         }
@@ -247,28 +264,43 @@ class _FxHostState extends State<_FxHost> with SingleTickerProviderStateMixin {
             Transform.translate(
               offset: shake,
               child: Transform.scale(
-                scale: paranoia ? 1.05 : 1.0,
+                scale: paranoia ? 1.08 : 1.0,
                 child: child,
               ),
             ),
-            if (active)
+            if (active && !paranoia)
               Positioned.fill(
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: RadialGradient(
                       colors: [
                         Colors.transparent,
-                        const Color(0xFF6A0000)
-                            .withOpacity(paranoia ? 0.35 + 0.3 * pulse : 0.2),
+                        const Color(0xFF6A0000).withOpacity(0.2),
                       ],
                       stops: const [0.5, 1.0],
                     ),
                   ),
                 ),
               ),
+            if (paranoia && showParanoiaJumpscare)
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Opacity(
+                    opacity: 0.72,
+                    child: Image.asset(
+                      'assets/images/jumpscare.png',
+                      fit: BoxFit.cover,
+                      filterQuality: FilterQuality.none,
+                      errorBuilder: (_, __, ___) => const SizedBox.shrink(),
+                    ),
+                  ),
+                ),
+              ),
             if (active)
               Positioned.fill(
-                child: ColoredBox(color: Colors.black.withOpacity(dim)),
+                child: ColoredBox(
+                  color: Colors.black.withOpacity(dim.clamp(0.0, 0.95)),
+                ),
               ),
           ],
         );

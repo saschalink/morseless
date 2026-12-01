@@ -63,7 +63,7 @@ class _DisclaimerScreenState extends State<DisclaimerScreen> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Text(
-                          'CONTENT WARNING',
+                          'WARNING',
                           style: TextStyle(
                             color: Colors.redAccent,
                             fontFamily: 'Courier',
@@ -74,7 +74,7 @@ class _DisclaimerScreenState extends State<DisclaimerScreen> {
                         ),
                         SizedBox(height: 16),
                         Text(
-                          'This game depicts themes of severe paranoia, hallucinations, psychological distress, and disturbing imagery.\n\n[Tap anywhere to continue]',
+                          'This game depicts themes of paranoia, hallucinations, psychological distress, and disturbing imagery.\n\nThere are flashing lights in parts of this game. \n\n Forgive quality and graphics, this is my first game that ive made, that id consider near complete.',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white70,

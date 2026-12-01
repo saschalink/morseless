@@ -5,6 +5,7 @@ import 'package:morseless/tentacles/morseless_game.dart';
 import 'package:flutter/foundation.dart';
 import '../story/story_script.dart';
 
+import '../components/player_components.dart';
 import '../components/portal_zones.dart';
 import '../cutscenes/cutscene_library.dart';
 import '../cutscenes/cutscene_runner.dart';
@@ -13,6 +14,8 @@ class MorselessDialogueExec extends MorselessGame {
   static final Vector2 bossDeskPosition = Vector2(1133, 506);
   bool _receptionDialoguePending = false;
   static final Vector2 receptionistPosition = Vector2(343, 207);
+  static final Vector2 scene9ChairPosition = Vector2(305.387, 357.549);
+
   bool get isElevatorUnlocked => storyFlags.contains(flagGotHamzaReport);
 
   static const String bossIdleAsset = 'Characters/Adam_idle_anim_16x16.png';
@@ -34,7 +37,7 @@ class MorselessDialogueExec extends MorselessGame {
       images.load('receptiongrid.png'),
       FlameAudio.audioCache.load('jumpscare.wav'),
     ]);
-    await add(ambience); // snow / darkness / lights / footsteps controller
+    await add(ambience);
     startSceneOneSequence();
   }
 
@@ -87,7 +90,14 @@ class MorselessDialogueExec extends MorselessGame {
   void interact(String dialogueId) {
     if (!canInteractNow) return;
 
-    // Hamza keeps his special handling
+    // Normalize scene 9 if player has completed morning/reception progression
+    if (dialogueId == 'scene9_desk_investigate' &&
+        currentScene < 9 &&
+        (storyFlags.contains('woke_from_bank_dream') ||
+            storyFlags.contains('beat_done_reception_morning'))) {
+      currentScene = 9;
+    }
+
     if (dialogueId == hamzaDialogueId) {
       super.interact(dialogueId);
       if (!storyFlags.contains(flagGotHamzaReport)) {
@@ -99,12 +109,29 @@ class MorselessDialogueExec extends MorselessGame {
 
     final beat = StoryScript.matchInteract(dialogueId, this);
     if (beat != null) {
-      unawaited(runBeat(beat));
+      if (dialogueId == 'scene9_desk_investigate') {
+        unawaited(_runScene9ChairSequence(beat));
+      } else {
+        unawaited(runBeat(beat));
+      }
       return;
     }
     if (StoryScript.hasInteractBeats(dialogueId)) return;
 
     super.interact(dialogueId);
+  }
+
+  Future<void> _runScene9ChairSequence(StoryBeat beat) async {
+    player.canMove = false;
+    player.moveDirection = Vector2.zero();
+    // Align player feet hitbox (offset +4, +34) directly onto the chair coordinates
+    player.position = Vector2(
+      scene9ChairPosition.x - 4,
+      scene9ChairPosition.y - 34,
+    );
+    player.faceDirection(FacingDirection.left);
+    await Future.delayed(const Duration(milliseconds: 450));
+    await runBeat(beat);
   }
 
   Future<void> runBeat(StoryBeat b) async {
@@ -135,7 +162,8 @@ class MorselessDialogueExec extends MorselessGame {
 
   void _unlockElevatorPortal() {
     for (final portal in world.children.whereType<PortalZone>()) {
-      if (portal.targetMap == 'elevator.tmx' || portal.targetMap == 'elevator_door') {
+      if (portal.targetMap == 'elevator.tmx' ||
+          portal.targetMap == 'elevator_door') {
         portal.isLocked = false;
       }
     }
@@ -143,6 +171,13 @@ class MorselessDialogueExec extends MorselessGame {
 
   @override
   Future<void> onMapLoaded(String mapFileName) async {
+    if (mapFileName == 'office_place.tmx' &&
+        currentScene < 9 &&
+        (storyFlags.contains('woke_from_bank_dream') ||
+            storyFlags.contains('beat_done_reception_morning'))) {
+      currentScene = 9;
+    }
+
     if (mapFileName == 'office_place.tmx' &&
         storyFlags.contains(flagGotHamzaReport)) {
       _unlockElevatorPortal();
@@ -177,12 +212,12 @@ class MorselessDialogueExec extends MorselessGame {
     }
     await _runMapBeats(mapFileName);
   }
+
   @override
   PortalRedirect? redirectPortal(String map, String targetMap) =>
       StoryScript.redirect(this, map, targetMap);
 
   static final Vector2 receptionistMorningPosition = Vector2(461, 328);
-
 
   Future<void> _spawnReceptionist() {
     final later = currentScene >= 8;
@@ -192,18 +227,6 @@ class MorselessDialogueExec extends MorselessGame {
       dialogueId: later ? 'receptionist_idle' : 'scene3_receptionist',
     );
   }
-
-  Future<void> _spawnCafePerson() => spawnNpc(
-    spriteAsset: 'mother.png',
-    position: receptionistPosition,
-    dialogueId: 'scene4_cafe_mother',
-  );
-
-  Future<void> _spawnCafeHadel() => spawnNpc(
-    spriteAsset: 'hadel.png',
-    position: receptionistPosition,
-    dialogueId: 'scene4_cafe_mother',
-  );
 
   Future<void> playReceptionEntryJumpscare({
     required String sheetAsset,

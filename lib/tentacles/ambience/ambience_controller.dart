@@ -443,7 +443,7 @@ class _SnowField {
   final math.Random _r = math.Random();
 
   _Flake _spawn(Vector2 canvas, {bool anywhere = false}) {
-    final size = 1.5 + _r.nextDouble() * 3.0; // bigger = closer = faster
+    final size = 1.5 + _r.nextDouble() * 4.0; // bigger = closer = faster
     return _Flake(
       _r.nextDouble() * canvas.x,
       anywhere ? _r.nextDouble() * canvas.y : -6,

@@ -61,7 +61,7 @@ class DialogueRepository {
     'scene1_7': [
       DialogueLine(
         speaker: 'Unknown',
-        text: 'Exit reality whilst you can',
+        text: 'Life isnt worth all of this James.',
         triggerJumpscare: true,
         jumpscareAsset: 'assets/images/Jumpscare.png',
         audioAsset: 'jumpscare_1.wav',
@@ -455,6 +455,48 @@ class DialogueRepository {
           text: "Far too cold, at least it's not bad in the building."),
       DialogueLine(speaker: 'Receptionist', text: 'Hm.', setScene: 9),
     ],
+
+    'scene9_boss': [
+      DialogueLine(
+          speaker: 'Boss',
+          text: "You actually made it in today. Don't fall asleep at your desk again."),
+      DialogueLine(
+          speaker: 'Boss',
+          text: "Check the research notes if you're still looking into things, just keep quiet about it."),
+    ],
+    'scene9_sara': [
+      DialogueLine(
+          speaker: 'Sara',
+          text: "Morning James. Those missing addresses in the spreadsheet can wait a bit."),
+      DialogueLine(
+          speaker: 'Sara',
+          text: "You look even paler than yesterday... take it easy."),
+    ],
+    'scene9_hamza': [
+      DialogueLine(
+          speaker: 'Hamza',
+          text: "Yo brother, glad you made it back in one piece."),
+      DialogueLine(
+          speaker: 'Hamza',
+          text: "Something feels off around here today, watch your back."),
+    ],
+    'scene9_chan': [
+      DialogueLine(
+          speaker: 'Chan',
+          text: "Man, yesterday was weird. You good today?"),
+      DialogueLine(
+          speaker: 'Chan',
+          text: "Try to get some real sleep tonight, bro."),
+    ],
+    'scene9_mitchell': [
+      DialogueLine(
+          speaker: 'Mitchell',
+          text: "That roast dinner last night was unreal."),
+      DialogueLine(
+          speaker: 'Mitchell',
+          text: "Hope your day goes smoother than yesterday, James."),
+    ],
+
     'scene9_desk_investigate': [
       DialogueLine(
           speaker: 'James',
@@ -496,13 +538,17 @@ class DialogueRepository {
     ],
     'scene10_front_door': [
       DialogueLine(
-          speaker: 'Voice Inside',
-          text:
-          "AHHHH! Stop please, you don't have to hurt them! NO, NO! Please, just stop!"),
+        speaker: 'Voice Inside',
+        text: "AHHHH! Stop please, you don't have to hurt them! NO, NO! Please, just stop!",
+      ),
       DialogueLine(
-          speaker: 'Hadel',
-          text:
-          "How... how are you doing man? I didn't know I gave you my address... anyways did your landlord really kick you out already?"),
+        speaker: 'Hadel',
+        text: "...",
+      ),
+      DialogueLine(
+        speaker: 'Hadel',
+        text: "How... how are you doing man? I didn't know I gave you my address... anyways did your landlord really kick you out already?",
+      ),
       DialogueLine(
         speaker: 'Hadel',
         text: 'You look pale and disturbed... here come inside.',

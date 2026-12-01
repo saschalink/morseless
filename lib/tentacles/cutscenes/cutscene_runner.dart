@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' as ui;
 
 import 'package:flame/components.dart';
 import 'package:flame_audio/flame_audio.dart';
@@ -184,6 +185,77 @@ CutsceneStep darkness({
       c.stage.spotlightRadius = radius;
       c.stage.spotlightDuration = Duration(milliseconds: shrinkMs);
     });
+
+Future<SpriteAnimation> _loadFlashSheet(
+    CutsceneContext c, {
+      required String asset,
+      required int columns,
+      required int rows,
+      int? frameCount,
+      double stepTime = 0.04,
+      bool loop = false,
+    }) async {
+  final sheet = await c.game.images.load(asset);
+  final total = frameCount ?? (columns * rows);
+  final anim = SpriteAnimation.fromFrameData(
+    sheet,
+    SpriteAnimationData.sequenced(
+      amount: total,
+      amountPerRow: columns,
+      stepTime: stepTime,
+      textureSize: Vector2(sheet.width / columns, sheet.height / rows),
+      loop: loop,
+    ),
+  );
+  for (final frame in anim.frames) {
+    frame.sprite.paint.filterQuality = ui.FilterQuality.none;
+  }
+  return anim;
+}
+
+CutsceneStep monsterFlashSheet({
+  String asset = 'jumpscare2.jpg',
+  int columns = 4,
+  int rows = 8,
+  int? frameCount,
+  double stepTime = 0.04,
+  int times = 1,
+  int? holdMs,
+  int offMs = 120,
+  bool loop = false,
+  String? sfx,
+}) =>
+        (c) async {
+      if (sfx != null) unawaited(_sfx(sfx));
+      final anim = await _loadFlashSheet(
+        c,
+        asset: asset,
+        columns: columns,
+        rows: rows,
+        frameCount: frameCount,
+        stepTime: stepTime,
+        loop: loop,
+      );
+      final durationMs =
+          holdMs ?? (anim.frames.length * stepTime * 1000).round().clamp(120, 4000);
+
+      for (var i = 0; i < times; i++) {
+        c.stage.apply(() {
+          c.stage.flashAnim = anim;
+          c.stage.flashAsset = asset;
+          c.stage.flashLoop = loop;
+          c.stage.flashVisible = true;
+        });
+        await _wait(durationMs);
+        c.stage.apply(() {
+          c.stage.flashVisible = false;
+          c.stage.flashAnim = null;
+        });
+        if (i < times - 1 && offMs > 0) {
+          await _wait(offMs);
+        }
+      }
+    };
 
 CutsceneStep monsterFlash({
   String asset = 'Jumpscare.png',
