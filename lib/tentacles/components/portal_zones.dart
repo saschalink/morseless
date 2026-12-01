@@ -27,8 +27,9 @@ class PortalZone extends PositionComponent {
 
   bool canEnter(MorselessGame game) {
     if (isLocked) return false;
-    if (minScene != null && minScene! > 0 && game.currentScene < minScene!) return false;
-    if (maxScene != null && maxScene! > 0 && game.currentScene > maxScene!) return false;
+    final s = game.currentScene;
+    if (minScene != null && s < minScene!) return false;
+    if (maxScene != null && s > maxScene!) return false;
     return true;
   }
 }

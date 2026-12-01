@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="6" nextobjectid="29">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="35">
  <tileset firstgid="1" source="black.tsx"/>
  <tileset firstgid="17" source="TALLGRASS.tsx"/>
  <tileset firstgid="18" source="WOODTILE.tsx"/>
@@ -141,5 +141,25 @@
   <object id="26" x="772.667" y="560" width="24" height="23.3333"/>
   <object id="27" x="512.667" y="524" width="28" height="20"/>
   <object id="28" x="512" y="396.667" width="30" height="28"/>
+ </objectgroup>
+ <objectgroup id="6" name="Lights">
+  <object id="29" x="785.333" y="350.667">
+   <ellipse/>
+  </object>
+  <object id="30" x="686.667" y="410">
+   <ellipse/>
+  </object>
+  <object id="31" x="526" y="414">
+   <ellipse/>
+  </object>
+  <object id="32" x="527.333" y="538.667">
+   <ellipse/>
+  </object>
+  <object id="33" x="788" y="568.667">
+   <ellipse/>
+  </object>
+  <object id="34" x="782.667" y="483.333">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

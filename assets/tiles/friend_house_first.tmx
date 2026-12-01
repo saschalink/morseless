@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="29">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="34">
  <tileset firstgid="1" source="classic_furnitureset.tsx"/>
  <tileset firstgid="122" source="Office_Terrain_32x32.tsx"/>
  <tileset firstgid="210" source="fancy_mansion_furnitureset.tsx"/>
@@ -64,7 +64,20 @@
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 </data>
  </layer>
- <objectgroup id="4" name="Interactables"/>
+ <objectgroup id="4" name="Interactables">
+  <object id="29" x="33.4197" y="192.163" width="76.0297" height="60.9909">
+   <properties>
+    <property name="dialogueId" value="scene12_under_bed"/>
+    <property name="reach" type="int" value="12"/>
+   </properties>
+  </object>
+  <object id="30" x="527.195" y="48.4585">
+   <properties>
+    <property name="dialogueId" value="scene12_bloody_toilet"/>
+    <property name="reach" type="int" value="20"/>
+   </properties>
+  </object>
+ </objectgroup>
  <objectgroup id="5" name="Portals">
   <properties>
    <property name="lockMessage" value=""/>
@@ -114,5 +127,16 @@
   <object id="24" x="36.7616" y="127.83" width="49.294" height="19.2163"/>
   <object id="25" x="97.7525" y="30.9132" width="104.436" height="9.19041"/>
   <object id="26" x="228.089" y="28.4067" width="38.4326" height="20.0518"/>
+ </objectgroup>
+ <objectgroup id="7" name="Lights">
+  <object id="31" x="152.059" y="208.037">
+   <ellipse/>
+  </object>
+  <object id="32" x="248.141" y="48.4585">
+   <ellipse/>
+  </object>
+  <object id="33" x="398.53" y="13.3679">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:morseless/tentacles/components/world_components.dart';
 
 import '../dialogue/dialogue_model.dart';
-import '../dialogue/dialogue_repository.dart';
 import '../morseless_game.dart';
+import '../story/story_script.dart';
 
 enum PlayerAnimState {
   idleRight,
@@ -24,9 +24,11 @@ enum FacingDirection { right, up, left, down }
 class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
     with HasGameRef<MorselessGame>, CollisionCallbacks, KeyboardHandler {
   bool canMove = true;
-  final double speed = 90.0;
+  final double speed = 100.0;
   Vector2 moveDirection = Vector2.zero();
   Vector2 _lastValidPosition = Vector2.zero();
+  DateTime _lastLockMessage = DateTime.fromMillisecondsSinceEpoch(0);
+  final Map<String, DateTime> _lastInteractionTimes = {};
   FacingDirection facing = FacingDirection.down;
 
   static final Vector2 frameSize = Vector2(16, 32);
@@ -78,7 +80,6 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
             texturePosition: Vector2(16 * 18, 0),
           ),
         ),
-
         PlayerAnimState.walkRight: SpriteAnimation.fromFrameData(
           runSheet,
           SpriteAnimationData.sequenced(
@@ -122,8 +123,7 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
       debugPrint('Failed to load Alex spritesheets ($e). Using fallback box.');
       add(RectangleComponent(
         size: size,
-        paint: Paint()
-          ..color = Colors.blueGrey.shade200,
+        paint: Paint()..color = Colors.blueGrey.shade200,
       ));
     }
 
@@ -160,7 +160,10 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
   void update(double dt) {
     super.update(dt);
 
-    if (!canMove || moveDirection == Vector2.zero() ||
+    if (canMove) _lastValidPosition.setFrom(position);
+
+    if (!canMove ||
+        moveDirection == Vector2.zero() ||
         gameRef.isTransitioning.value) {
       _setIdleAnimation();
       return;
@@ -197,6 +200,11 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
     }
   }
 
+  void faceDirection(FacingDirection dir) {
+    facing = dir;
+    _setIdleAnimation();
+  }
+
   void _setIdleAnimation() {
     if (animations == null) return;
     switch (facing) {
@@ -217,6 +225,13 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
 
   @override
   bool onKeyEvent(KeyEvent event, Set<LogicalKeyboardKey> keysPressed) {
+    // F3 = show/hide interaction zones (green/orange) and walls (red)
+    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.f3) {
+      InteractableZone.showDebug = !InteractableZone.showDebug;
+      WallHitbox.showDebug = InteractableZone.showDebug;
+      return true;
+    }
+
     if (!canMove) {
       moveDirection = Vector2.zero();
       return false;
@@ -247,60 +262,70 @@ class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
       return true;
     }
 
-    if (event is KeyDownEvent &&
-        (event.logicalKey == LogicalKeyboardKey.keyE ||
-            event.logicalKey == LogicalKeyboardKey.space)) {
-      final interactable = gameRef.nearbyPrompt.value;
-      if (interactable != null) {
-        final lines = DialogueRepository.getDialogue(interactable.dialogueId);
-        gameRef.startDialogue(lines);
-      }
-    }
     return true;
   }
 
-  @override
-  void onCollisionStart(Set<Vector2> intersectionPoints,
-      PositionComponent other) {
-    super.onCollisionStart(intersectionPoints, other);
-
-    if (other is PortalZone && !gameRef.isTransitioning.value) {
-      if (!other.canEnter(gameRef)) {
-        position = _lastValidPosition;
-        final msg = (other.lockMessage != null &&
-            other.lockMessage!.trim().isNotEmpty)
-            ? other.lockMessage!
-            : "I don't need to go that way right now.";
-        gameRef.startDialogue([
-          DialogueLine(
-            speaker: 'James',
-            text: msg,
-          ),
-        ]);
-        return;
-      }
-      gameRef.loadMap(
-          other.targetMap, spawnX: other.spawnX, spawnY: other.spawnY);
-    } else if (other is InteractableZone) {
-      if (other.autoTrigger && !other.hasTriggered) {
-        other.hasTriggered = true;
-        gameRef.startDialogue(DialogueRepository.getDialogue(other.dialogueId));
-      } else {
-        gameRef.nearbyPrompt.value = other;
-      }
+  void _blockPortalWithDialogue(String message) {
+    position.setFrom(_lastValidPosition);
+    moveDirection = Vector2.zero();
+    final now = DateTime.now();
+    if (!gameRef.isDialogueOpen &&
+        !gameRef.isCutsceneActive &&
+        now.difference(_lastLockMessage) > const Duration(milliseconds: 2500)) {
+      _lastLockMessage = now;
+      gameRef.startDialogue([
+        DialogueLine(
+          speaker: 'James',
+          text: message,
+        ),
+      ]);
     }
   }
 
   @override
-  void onCollision(Set<Vector2> intersectionPoints, PositionComponent other) {
-    super.onCollision(intersectionPoints, other);
-  }
+  void onCollisionStart(
+      Set<Vector2> intersectionPoints, PositionComponent other) {
+    super.onCollisionStart(intersectionPoints, other);
 
-  @override
-  void onCollisionEnd(PositionComponent other) {
-    super.onCollisionEnd(other);
-    if (other == gameRef.nearbyPrompt.value) {
-      gameRef.nearbyPrompt.value = null;
+    if (other is PortalZone && !gameRef.isTransitioning.value) {
+      final redirected =
+      gameRef.redirectPortal(gameRef.currentMapFile, other.targetMap);
+      final effectiveTargetMap = redirected?.targetMap ?? other.targetMap;
+      final effectiveSpawnX = redirected?.spawnX ?? other.spawnX;
+      final effectiveSpawnY = redirected?.spawnY ?? other.spawnY;
+
+      if (!other.canEnter(gameRef)) {
+        final msg =
+        (other.lockMessage != null && other.lockMessage!.trim().isNotEmpty)
+            ? other.lockMessage!
+            : 'I probably shouldnt go there';
+        _blockPortalWithDialogue(msg);
+        return;
+      }
+
+      if (!StoryScript.isMapAllowedForScene(gameRef, effectiveTargetMap)) {
+        _blockPortalWithDialogue('I probably shouldnt go there');
+        return;
+      }
+
+      gameRef.loadMap(
+        effectiveTargetMap,
+        spawnX: effectiveSpawnX,
+        spawnY: effectiveSpawnY,
+      );
+    } else if (other is InteractableZone) {
+      if (other.dialogueId.isEmpty) return;
+      if (!gameRef.canInteractNow) return;
+
+      final now = DateTime.now();
+      final last = _lastInteractionTimes[other.dialogueId];
+      if (last != null &&
+          now.difference(last) < const Duration(milliseconds: 900)) {
+        return;
+      }
+      _lastInteractionTimes[other.dialogueId] = now;
+      other.hasTriggered = true;
+      gameRef.interact(other.dialogueId);
     }
   }
 }

@@ -4,7 +4,7 @@ import 'disclaimer_screen.dart';
 class StartScreen extends StatelessWidget {
   const StartScreen({super.key});
 
-  static const String backgroundAsset = 'assets/images/start_bg.png';
+  static const String backgroundAsset = 'assets/images/startscreen.png';
 
   @override
   Widget build(BuildContext context) {

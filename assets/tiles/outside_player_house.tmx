@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="7" nextobjectid="13">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="30" tilewidth="32" tileheight="32" infinite="0" nextlayerid="8" nextobjectid="47">
  <tileset firstgid="1" source="snow_nature_tileset.tsx"/>
  <tileset firstgid="131" source="Tilemap.tsx"/>
  <tileset firstgid="1571" source="makeshift_room_door_tiles.tsx"/>
@@ -133,8 +133,8 @@
     <property name="locked" type="bool" value="false"/>
     <property name="maxScene" type="int" value="0"/>
     <property name="minScene" type="int" value="0"/>
-    <property name="spawnX" type="float" value="236"/>
-    <property name="spawnY" type="float" value="252"/>
+    <property name="spawnX" type="float" value="235"/>
+    <property name="spawnY" type="float" value="239"/>
     <property name="targetMap" value="player_house.tmx"/>
    </properties>
   </object>
@@ -150,5 +150,101 @@
   <object id="8" x="1020" y="128" width="132" height="76"/>
   <object id="9" x="102" y="128" width="248" height="74"/>
   <object id="10" x="92" y="348" width="256" height="82"/>
+ </objectgroup>
+ <objectgroup id="7" name="Lights">
+  <object id="17" x="85.3333" y="40">
+   <ellipse/>
+  </object>
+  <object id="18" x="212" y="44">
+   <ellipse/>
+  </object>
+  <object id="19" x="340" y="42.6667">
+   <ellipse/>
+  </object>
+  <object id="20" x="465.333" y="40">
+   <ellipse/>
+  </object>
+  <object id="21" x="597.333" y="46.6667">
+   <ellipse/>
+  </object>
+  <object id="22" x="716" y="38.6667">
+   <ellipse/>
+  </object>
+  <object id="23" x="856" y="42.6667">
+   <ellipse/>
+  </object>
+  <object id="24" x="53.3333" y="144">
+   <ellipse/>
+  </object>
+  <object id="25" x="42.6667" y="268">
+   <ellipse/>
+  </object>
+  <object id="26" x="45.3333" y="521.333">
+   <ellipse/>
+  </object>
+  <object id="27" x="177.333" y="198.667">
+   <properties>
+    <property name="color" value="#FFC66E"/>
+    <property name="intensity" type="float" value="0.8"/>
+   </properties>
+   <ellipse/>
+  </object>
+  <object id="28" x="173.333" y="429.333">
+   <ellipse/>
+  </object>
+  <object id="29" x="306.667" y="438.667">
+   <ellipse/>
+  </object>
+  <object id="30" x="302.667" y="198.667">
+   <ellipse/>
+  </object>
+  <object id="31" x="564" y="201.333">
+   <ellipse/>
+  </object>
+  <object id="32" x="692" y="210.667">
+   <ellipse/>
+  </object>
+  <object id="33" x="117.333" y="204">
+   <ellipse/>
+  </object>
+  <object id="34" x="828" y="196">
+   <ellipse/>
+  </object>
+  <object id="35" x="560" y="422.667">
+   <ellipse/>
+  </object>
+  <object id="36" x="693.333" y="433.333" width="1.33333">
+   <ellipse/>
+  </object>
+  <object id="37" x="818.667" y="433.333">
+   <ellipse/>
+  </object>
+  <object id="38" x="944" y="418.667">
+   <ellipse/>
+  </object>
+  <object id="39" x="1070.67" y="424">
+   <ellipse/>
+  </object>
+  <object id="40" x="1102.67" y="200">
+   <ellipse/>
+  </object>
+  <object id="41" x="980" y="49.3333">
+   <ellipse/>
+  </object>
+  <object id="42" x="1105.33" y="38.6667">
+   <ellipse/>
+  </object>
+  <object id="43" x="1229.33" y="37.3333">
+   <ellipse/>
+  </object>
+  <object id="44" x="1230.67" y="237.333">
+   <ellipse/>
+  </object>
+  <object id="45" x="1232" y="506.667">
+   <ellipse/>
+  </object>
+  <object id="46" x="1234.67" y="629.333">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>

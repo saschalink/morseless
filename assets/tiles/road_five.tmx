@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="25" tilewidth="32" tileheight="32" infinite="0" nextlayerid="9" nextobjectid="50">
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="40" height="25" tilewidth="32" tileheight="32" infinite="0" nextlayerid="10" nextobjectid="63">
  <tileset firstgid="1" source="Tilemap.tsx"/>
  <tileset firstgid="1441" source="snow_nature_tileset.tsx"/>
  <layer id="2" name="Tile Layer 2" width="40" height="25">
@@ -118,7 +118,14 @@
 0,0,0,0,1511,1512,0,0,0,1511,1512,0,0,0,0,0,0,0,1511,1512,0,0,0,1511,1512,0,0,1511,1512,0,0,0,1511,1512,0,0,1511,1512,0,0
 </data>
  </layer>
- <objectgroup id="6" name="Interactables"/>
+ <objectgroup id="6" name="Interactables">
+  <object id="51" x="956.016" y="267.781" width="42.4088" height="19.3869">
+   <properties>
+    <property name="dialogueId" value="scene10_front_door"/>
+    <property name="reach" type="int" value="16"/>
+   </properties>
+  </object>
+ </objectgroup>
  <objectgroup id="7" name="Portals">
   <properties>
    <property name="lockMessage" value=""/>
@@ -129,17 +136,6 @@
    <property name="spawnY" type="float" value="0"/>
    <property name="targetMap" value=""/>
   </properties>
-  <object id="47" x="957.228" y="271.416" width="36.3504" height="12.1168">
-   <properties>
-    <property name="lockMessage" value=""/>
-    <property name="locked" type="bool" value="false"/>
-    <property name="maxScene" type="int" value="0"/>
-    <property name="minScene" type="int" value="0"/>
-    <property name="spawnX" type="float" value="637"/>
-    <property name="spawnY" type="float" value="568"/>
-    <property name="targetMap" value="friend_house_ground.tmx"/>
-   </properties>
-  </object>
   <object id="48" x="7.27008" y="-10.9051" width="203.562" height="16.9635">
    <properties>
     <property name="lockMessage" value=""/>
@@ -197,5 +193,40 @@
   <object id="44" x="1166.85" y="775.476" width="37.5621" height="16.9635"/>
   <object id="45" x="1263.78" y="644.614" width="23.0219" height="129.65"/>
   <object id="49" x="-10.9051" y="-41.1971" width="256.876" height="32.7154"/>
+ </objectgroup>
+ <objectgroup id="9" name="Lights">
+  <object id="52" x="364.716" y="166">
+   <ellipse/>
+  </object>
+  <object id="53" x="494.366" y="170.847">
+   <ellipse/>
+  </object>
+  <object id="54" x="685.811" y="260.511">
+   <ellipse/>
+  </object>
+  <object id="55" x="810.614" y="256.876">
+   <ellipse/>
+  </object>
+  <object id="56" x="1010.54" y="254.453" height="1.21168">
+   <ellipse/>
+  </object>
+  <object id="57" x="949.958" y="256.876">
+   <ellipse/>
+  </object>
+  <object id="58" x="1129.29" y="253.241">
+   <ellipse/>
+  </object>
+  <object id="59" x="1258.94" y="743.972" width="1.21168">
+   <ellipse/>
+  </object>
+  <object id="60" x="625.227" y="716.103" height="1.21168">
+   <ellipse/>
+  </object>
+  <object id="61" x="67.8541" y="580.395">
+   <ellipse/>
+  </object>
+  <object id="62" x="599.782" y="-1.21168">
+   <ellipse/>
+  </object>
  </objectgroup>
 </map>
