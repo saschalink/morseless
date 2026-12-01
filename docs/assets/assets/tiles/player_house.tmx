@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.0" orientation="orthogonal" renderorder="right-down" width="15" height="12" tilewidth="32" tileheight="32" infinite="0" nextlayerid="13" nextobjectid="16">
+ <tileset firstgid="1" source="classic_furnitureset.tsx"/>
+ <tileset firstgid="122" source="makeshift_room_door_tiles.tsx"/>
+ <tileset firstgid="338" source="makeshift_furnitureset.tsx"/>
+ <tileset firstgid="481" source="BIGWINDOW.tsx"/>
+ <tileset firstgid="482" source="Brick_wall.tsx"/>
+ <tileset firstgid="483" source="Brick_Wall_Cracked.tsx"/>
+ <layer id="4" name="Tile Layer 2" width="15" height="12">
+  <data encoding="csv">
+482,483,483,482,482,482,483,483,482,482,482,482,482,482,483,
+482,483,482,482,482,482,482,482,482,483,483,483,483,482,482,
+482,483,482,483,110,110,110,110,110,110,110,483,483,483,482,
+482,483,483,483,110,110,110,110,110,110,110,482,483,483,482,
+483,483,482,482,110,110,110,110,110,110,110,483,482,482,482,
+483,482,483,483,110,110,110,110,110,110,110,482,482,482,482,
+483,482,483,482,110,110,110,110,110,110,110,482,482,482,482,
+483,482,482,482,110,110,110,110,110,110,110,483,482,483,482,
+483,482,482,482,110,110,110,110,110,110,110,482,482,482,483,
+483,482,482,482,482,482,482,482,483,483,482,482,483,482,483,
+483,482,482,482,483,483,483,483,482,482,482,483,482,482,483,
+483,482,482,483,482,482,482,482,482,483,483,483,482,483,483
+</data>
+ </layer>
+ <layer id="5" name="Tile Layer 3" width="15" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,197,0,0,0,0,0,194,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="6" name="Tile Layer 4" width="15" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,214,214,214,214,214,214,214,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,142,142,142,142,142,142,142,0,0,0,0,
+0,0,0,0,0,0,0,251,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="7" name="Tile Layer 5" width="15" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,443,444,0,396,418,432,0,0,0,0,
+0,0,0,0,0,456,457,0,0,442,431,0,0,0,0,
+0,0,0,0,0,0,0,0,0,455,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="8" name="Tile Layer 6" width="15" height="12">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,431,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,431,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,392,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,393,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="9" name="Interactables">
+  <object id="11" x="164.916" y="91.866" width="53.6808" height="18.8159">
+   <properties>
+    <property name="dialogueId" value="bed_home"/>
+   </properties>
+  </object>
+  <object id="14" name="fridge_home" x="126.731" y="185.392" width="32.0978" height="72.4967">
+   <properties>
+    <property name="dialogueId" value="fridge_home"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="10" name="Portals">
+  <properties>
+   <property name="lockMessage" value=""/>
+   <property name="locked" type="bool" value="false"/>
+   <property name="maxScene" type="int" value="0"/>
+   <property name="minScene" type="int" value="0"/>
+   <property name="spawnX" type="float" value="0"/>
+   <property name="spawnY" type="float" value="0"/>
+   <property name="targetMap" value=""/>
+  </properties>
+  <object id="10" x="223.578" y="284.453" width="30.9909" height="9.40797">
+   <properties>
+    <property name="lockMessage" value="I should get some sleep first."/>
+    <property name="locked" type="bool" value="false"/>
+    <property name="maxScene" type="int" value="0"/>
+    <property name="minScene" type="int" value="8"/>
+    <property name="spawnX" type="float" value="148"/>
+    <property name="spawnY" type="float" value="255"/>
+    <property name="targetMap" value="outside_player_house.tmx"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="11" name="Collisions">
+  <object id="1" x="121.75" y="66.4092" width="9.96138" height="222.471"/>
+  <object id="2" x="122.857" y="58.6614" width="236.306" height="10.5148"/>
+  <object id="3" x="348.648" y="61.4285" width="9.40797" height="228.005"/>
+  <object id="4" x="130.605" y="282.792" width="92.4194" height="22.1364"/>
+  <object id="5" x="219.704" y="295.521" width="49.2535" height="11.0682"/>
+  <object id="6" x="255.675" y="282.792" width="91.866" height="16.0489"/>
+  <object id="7" x="257.889" y="68.0694" width="25.4569" height="11.6216"/>
+  <object id="8" x="133.372" y="194.247" width="21.0296" height="13.8352"/>
+  <object id="9" x="133.925" y="235.753" width="18.8159" height="7.19433"/>
+ </objectgroup>
+ <objectgroup id="12" name="Lights">
+  <object id="15" x="268.957" y="76.3706">
+   <properties>
+    <property name="color" value="#FFC66E"/>
+    <property name="intensity" type="float" value="6"/>
+   </properties>
+   <ellipse/>
+  </object>
+ </objectgroup>
+</map>
