@@ -16,9 +16,15 @@ class DialogueRepository {
     ],
     'scene2_pc': [
       "The slow flickering is giving me a headache",
-      "One of the tabs say 'How to avoid sleep paralysis",
-      "One of the tabs say 'how many sleep pills is too much?'",
+      "One of the tabs say 'How to avoid sleep paralysis'",
+      "One of the tabs say 'How many sleep pills is too much?'",
+      "One of the tabs say 'How to find a wife pls'",
+      "One of the tabs say 'How to tell your coworker that he smells'",
+      "One of the tabs say 'Why should someone continue living?'",
+      "One of the tabs say 'Whats the point of living if we are a source of suffering for others?'",
       "This computer smells like lamb",
+      "These computers lowkey smell like a new printer",
+      "What did you genuinely expect me to say",
     ],
   };
   static List<DialogueLine> getDialogue(String id) {
@@ -48,15 +54,15 @@ class DialogueRepository {
     'scene1_4': [
       DialogueLine(
           speaker: 'Unknown',
-          text: 'From those who failed, you exceed in descension'),
+          text: 'From those who failed to piece together their thoughts,'),
     ],
     'scene1_5': [
       DialogueLine(
           speaker: 'Unknown',
-          text: 'Your debts are greater than what you could ever produce'),
+          text: '...your quite persistent'),
     ],
     'scene1_6': [
-      DialogueLine(speaker: 'Unknown', text: 'Give up'),
+      DialogueLine(speaker: 'Unknown', text: ''),
     ],
     'scene1_7': [
       DialogueLine(
@@ -137,6 +143,7 @@ class DialogueRepository {
         text: 'How about this, have an early leave for today, on me.',
         options: [
           DialogueOption(text: 'Really?', nextDialogueId: 'scene2_boss_end'),
+          DialogueOption(text: 'But, i feel pretty bad.', nextDialogueId: 'scene2_boss_end'),
           DialogueOption(text: '...', nextDialogueId: 'scene2_boss_end'),
         ],
       ),
@@ -144,10 +151,13 @@ class DialogueRepository {
     'scene2_boss_end': [
       DialogueLine(
           speaker: 'Boss',
-          text: "Go ahead, I'll sort some things out. Get some rest."),
+          text: "Go ahead, I'll sort things out. Get some rest."),
+      DialogueLine(
+          speaker: 'Boss',
+          text: "You've been looking more and more..."),
       DialogueLine(
         speaker: 'Boss',
-        text: "You've been looking more and more... lifeless. Recently.",
+        text: "...lifeless. Recently.",
         setFlag: 'boss_dismissed_day1',
       ),
     ],
@@ -157,9 +167,9 @@ class DialogueRepository {
         text: "Hope you get through whatever life's thrown at you.",
         options: [
           DialogueOption(
-              text: 'Thank you, appreciate it.', nextDialogueId: 'scene2_sara_2'),
+              text: 'Thanks', nextDialogueId: 'scene2_sara_2'),
           DialogueOption(
-              text: 'Hope you get through your family problems too, Sara.',
+              text: 'You too, Sara.',
               nextDialogueId: 'scene2_sara_2'),
         ],
       ),
@@ -193,11 +203,15 @@ class DialogueRepository {
       DialogueLine(
           speaker: 'Hamza',
           text:
-          'I’m always good brother. I overheard you and the boss, go get some rest. Head to the elevator and pass this report to reception.'),
+          'I’m always good brother. I overheard you and the boss, go get some rest.'),
+      DialogueLine(
+          speaker: 'Hamza',
+          text:
+          'Head to the elevator and pass this report to reception.'),
       DialogueLine(
         speaker: 'Hamza',
         text:
-        "It's just a report that one of the receptionists requested, nothing crazy I promise.",
+        "It's just a report that the receptionist requested, nothing crazy I promise.",
         setFlag: 'has_hamza_report',
         setScene: 3,
       ),
@@ -209,6 +223,7 @@ class DialogueRepository {
         'Get some rest bro, past few days ya been a lil hung over or something man. Hope ya get it figured out.',
         options: [
           DialogueOption(text: '...'),
+          DialogueOption(text: 'I cant afford to drink buddy.'),
           DialogueOption(text: 'Aight bro.'),
         ],
       ),
@@ -274,6 +289,10 @@ class DialogueRepository {
           speaker: 'James',
           text:
           "I dont remember the last time this bin was emptied"),
+      DialogueLine(
+          speaker: 'James',
+          text:
+          "I dont even think the towns council can afford a bin collection."),
     ],
 
     'scene3_receptionist': [
@@ -295,7 +314,7 @@ class DialogueRepository {
       DialogueLine(speaker: 'Barrista', text: 'I only talk to people with money',
         options: [
           DialogueOption(text: 'As much as i want to retaliate, its pretty understandable'),
-            DialogueOption(text: 'Never liked her but atleast she acknowledges me')
+          DialogueOption(text: 'Never liked her but atleast she acknowledges me')
 
         ]
       ),
@@ -304,50 +323,102 @@ class DialogueRepository {
     'scene4_cafe_hadel': [
       DialogueLine(
           speaker: 'Hadel',
-          text: "How's everything been, it's been a week since we met."),
+          text: "How's everything been?"),
       DialogueLine(
-          speaker: 'James',
-          text:
-          'Things have been getting a little more difficult, but life is life.'),
+          speaker: 'Hadel',
+          text: "It's been a week since we met.",
+        options: [
+          DialogueOption(text: 'Been alright to be fair'),
+      DialogueOption(
+          text: 'Life is life, its a struggle'),
+    ],
+      ),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "Yeah, I've got some stuff to share too. Work has been a little hectic, a lot going on back at my workplace."),
+          "Yeah, I've had a lot going on back at my workplace."),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          'We signed with multiple agencies and now the workload is beyond our capabilities. Even HR is thinking of hiring more, but the boss said no.'),
+          'Our workload is beyond what we can handle.'),
       DialogueLine(
           speaker: 'James',
-          text: "Well for us it's been smooth sailing, at work at least."),
+          text: "Could be much worse, gotta look on the bright side."),
       DialogueLine(speaker: 'Hadel', text: 'How come?'),
       DialogueLine(
           speaker: 'James',
           text:
-          'My loan interest has increased, it looks virtually impossible to pay it off.'),
-      DialogueLine(
-          speaker: 'Hadel',
-          text:
-          "It's not that bad, my interest had also increased slightly, I've been struggling to eat regular food, not a morsel. Also, the food bank might close down due to lack of funding in their small town, so we might have to travel much further now to get their food parcels, which are measly on their own."),
-      DialogueLine(
-          speaker: 'James', text: "There's nowhere to turn for help anymore."),
-      DialogueLine(
-          speaker: 'Hadel', text: 'Every tunnel will always have an exit.'),
+          'My loan interest has increased.'),
       DialogueLine(
           speaker: 'James',
-          text: "Without you, I'd be unable to continue forwards."),
+          text:
+          'Its now virtually impossible to pay it off.'),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "It's mutual, and if your landlord kicks you out, you can temporarily stay at my place."),
+          "Oh... uhmm..."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "yeah.. yeah mine has also increased."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "I've been struggling to eat regular food, not a morsel."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Also, the food bank might close down due to lack of funding in their small town..."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "...so we might have to travel much further now..."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "...to get their food parcels, which are measly on their own."),
+      DialogueLine(
+          speaker: 'James', text: "There really is nowhere to turn."),
+      DialogueLine(
+          speaker: 'Hadel', text: 'Remember James, every tunnel will always have an exit.'),
+      DialogueLine(
+          speaker: 'James', text: "Pretty meaningless when we dont have the energy to leave the tunnel"),
+      DialogueLine(
+          speaker: 'James',
+          text: "To be honest though, without you id be a sack of potatoes"),
+      DialogueLine(
+          speaker: 'James',
+          text: "Wouldnt be able to do much"),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Just remember, you can temporarily stay at my place if times are tough."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Though im also struggling."),
       DialogueLine(
           speaker: 'James', text: 'I have no idea where you live.'),
       DialogueLine(
           speaker: 'Hadel',
           text:
-          "Let's hope I don't have to tell you. Have you finished your coffee?"),
+          "Let's hope I don't have to tell you."),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "Have you finished your coffee?"),
       DialogueLine(speaker: 'James', text: 'Yes.'),
-      DialogueLine(speaker: 'Hadel', text: 'Keep hope in its absence.'),
+      DialogueLine(
+          speaker: 'Hadel',
+          text:
+          "On me, dont worry bro"),
+      DialogueLine(speaker: 'Hadel', text: 'Always remember, hope is never futile.',
+          options: [
+          DialogueOption(text: 'Whys bro lying'),
+      DialogueOption(
+          text: 'Brothers a philosipher'),
+    ],
+      ),
       DialogueLine(
         speaker: 'James',
         text: 'Same to you.',
@@ -382,6 +453,8 @@ class DialogueRepository {
           text:
           "It's probably just a weird sleep paralysis demon thing, without the sleep paralysis."),
       DialogueLine(
+          triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png',
           speaker: 'James',
           text:
           "That dream couldn't possibly mean I'd get chased, right?"),
@@ -448,6 +521,8 @@ class DialogueRepository {
           text:
           "Haha, yeah I'm feeling better, how's you and the children?"),
       DialogueLine(
+          triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png',
           speaker: 'Receptionist',
           text: "We're doing well, just been much colder now hasn't it."),
       DialogueLine(
@@ -507,6 +582,8 @@ class DialogueRepository {
           text:
           'It was just a dream probably. But... it wouldn’t hurt to check.'),
       DialogueLine(
+          triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png',
           speaker: 'James',
           text: "You never know what's behind the eyes of the treacherous."),
       DialogueLine(
@@ -563,6 +640,8 @@ class DialogueRepository {
           text:
           'This... is much better than I expected. I thought you were also in debt, why don’t you just sell all of this and pay everything off?'),
       DialogueLine(
+          triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png',
           speaker: 'Hadel',
           text:
           'First off, you need to explain how you even found my house. Did you stalk me yesterday? Am I even safe from my own friends?'),
@@ -581,6 +660,8 @@ class DialogueRepository {
           speaker: 'Hadel',
           text: "Of course I'd believe you, I'd take a bullet for you."),
       DialogueLine(
+          triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png',
           speaker: 'James',
           text:
           'I had this dream of this anonymous figure showing me you passing my loan payments to the bank under your own name? So you were basically stealing my loan payments.'),
@@ -609,9 +690,6 @@ class DialogueRepository {
       DialogueLine(
         speaker: 'James',
         text: '...',
-        triggerJumpscare: true,
-        jumpscareAsset: 'assets/images/Jumpscare.png',
-        audioAsset: 'jumpscare.wav',
       ),
       DialogueLine(
         speaker: 'James',
@@ -620,14 +698,31 @@ class DialogueRepository {
         setScene: 12,
       ),
     ],
+    'scene12_dead_hadel': [
+      DialogueLine(
+        speaker: 'James',
+        text: "He's not moving...",
+      ),
+      DialogueLine(
+        speaker: 'James',
+        text: "I.. dont even know what happend",
+      ),
+      DialogueLine(
+        speaker: 'James',
+        text: "There's nothing left to say to him.",
+      ),
+      DialogueLine(
+        speaker: 'James',
+        text: "But first, im curious where the screaming was coming from",
+      ),
+    ],
 
     'scene12_under_bed': [
       DialogueLine(
         speaker: 'James',
         text: 'AH!',
         triggerJumpscare: true,
-        jumpscareAsset: 'assets/images/Jumpscare.png',
-        audioAsset: 'jumpscare.wav',
+        jumpscareAsset: 'jumpscare2.png',
       ),
     ],
     'scene12_bloody_toilet': [
@@ -691,7 +786,8 @@ class DialogueRepository {
       DialogueLine(speaker: 'Narrator', text: 'He was no longer morseless.'),
       DialogueLine(speaker: 'Narrator', text: 'He was...'),
       DialogueLine(speaker: 'Narrator', text: 'Much'),
-      DialogueLine(speaker: 'Narrator', text: 'Worse.'),
+      DialogueLine(triggerJumpscare: true,
+          jumpscareAsset: 'jumpscare2.png', speaker: 'Narrator', text: 'Worse.' ),
     ],
   };
 }

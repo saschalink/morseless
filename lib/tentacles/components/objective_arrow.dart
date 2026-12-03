@@ -16,8 +16,8 @@ class _PortalEdge {
   const _PortalEdge({required this.targetMap, required this.center});
 }
 
-/// Small semi-transparent grey arrow guiding the player toward the next
-/// relevant interactable or portal for the active scene.
+/// Semi-transparent grey arrow at the top of the screen guiding the player
+/// toward the next relevant interactable or portal for the active scene.
 class NextObjectiveArrowComponent extends PositionComponent
     with HasGameRef<MorselessGame> {
   NextObjectiveArrowComponent() : super(priority: 25);
@@ -107,9 +107,13 @@ class NextObjectiveArrowComponent extends PositionComponent
       return;
     }
 
-    final playerCenter = gameRef.player.center;
-    position.setFrom(playerCenter);
+    final viewportSize = gameRef.camera.viewport.size;
+    if (viewportSize.x <= 0 || viewportSize.y <= 0) return;
 
+    // Top-center of the screen (adjust y if you want it lower/higher).
+    position.setValues(viewportSize.x * 0.5, 36.0);
+
+    final playerCenter = gameRef.player.center;
     final targetWorldPos = _findTargetWorldPosition(playerCenter);
     if (targetWorldPos == null) return;
 
@@ -213,21 +217,24 @@ class NextObjectiveArrowComponent extends PositionComponent
     _syncArrowState();
     if (!_visibleArrow) return;
 
-    const orbitRadius = 15.0;
-    const arrowSize = 3.5;
+    // Sized for screen space (viewport pixels).
+    const tipDist = 28.0;
+    const wingDist = 20.0;
+    const notchDist = 8.0;
 
-    final tipX = math.cos(_angle) * (orbitRadius + arrowSize);
-    final tipY = math.sin(_angle) * (orbitRadius + arrowSize);
-    final leftX = math.cos(_angle + 2.45) * (orbitRadius * 0.85);
-    final leftY = math.sin(_angle + 2.45) * (orbitRadius * 0.85);
-    final rightX = math.cos(_angle - 2.45) * (orbitRadius * 0.85);
-    final rightY = math.sin(_angle - 2.45) * (orbitRadius * 0.85);
+    final tipX = math.cos(_angle) * tipDist;
+    final tipY = math.sin(_angle) * tipDist;
+    final leftX = math.cos(_angle + 2.45) * wingDist;
+    final leftY = math.sin(_angle + 2.45) * wingDist;
+    final notchX = math.cos(_angle) * notchDist;
+    final notchY = math.sin(_angle) * notchDist;
+    final rightX = math.cos(_angle - 2.45) * wingDist;
+    final rightY = math.sin(_angle - 2.45) * wingDist;
 
     final path = ui.Path()
       ..moveTo(tipX, tipY)
       ..lineTo(leftX, leftY)
-      ..lineTo(math.cos(_angle) * (orbitRadius - 2.0),
-          math.sin(_angle) * (orbitRadius - 2.0))
+      ..lineTo(notchX, notchY)
       ..lineTo(rightX, rightY)
       ..close();
 
@@ -238,7 +245,7 @@ class NextObjectiveArrowComponent extends PositionComponent
     final strokePaint = Paint()
       ..color = const Color(0x903A3E44)
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.8;
+      ..strokeWidth = 1.4;
 
     canvas.drawPath(path, fillPaint);
     canvas.drawPath(path, strokePaint);

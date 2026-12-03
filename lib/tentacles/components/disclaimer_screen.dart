@@ -18,7 +18,7 @@ class _DisclaimerScreenState extends State<DisclaimerScreen> {
   @override
   void initState() {
     super.initState();
-    _autoProceedTimer = Timer(const Duration(milliseconds: 4500), _enterGame);
+    _autoProceedTimer = Timer(const Duration(milliseconds: 20000), _enterGame);
   }
 
   void _enterGame() {
@@ -74,7 +74,13 @@ class _DisclaimerScreenState extends State<DisclaimerScreen> {
                         ),
                         SizedBox(height: 16),
                         Text(
-                          'This game depicts themes of paranoia, hallucinations, psychological distress, and disturbing imagery.\n\nThere are flashing lights in parts of this game. \n\n Forgive quality and graphics, this is my first game that ive made, that id consider near complete.',
+                          'This game depicts themes of paranoia, hallucinations, psychological distress, and disturbing imagery.'
+                              '\n\nThere are flashing lights in parts of this game. '
+                              '\n\n Forgive quality and graphics, this is my first game that ive made, that id consider near complete.'
+                              '\n\n\n\n To play: Use WASD or arrows to move.'
+                              '\n\n If a black box appears on the screen with a characters text, press the box to move on'
+                              '\n\n The arrow on the user sprite shows you where to head next'
+                              '\n\n enjoy!',
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             color: Colors.white70,

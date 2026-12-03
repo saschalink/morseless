@@ -313,3 +313,27 @@ extension CutscenePlayer on MorselessGame {
     }
   }
 }
+
+CutsceneStep jumpscareTwo({
+  String sheetAsset = 'jumpscare2.png',
+  String? audioAsset = 'jumpscare2.wav',
+  int times = 1,
+  int gapMs = 60,
+  int frameCount = 40,
+  int columns = 5,
+  double stepTime = 0.03,
+}) =>
+        (c) async {
+      for (var i = 0; i < times; i++) {
+        await c.game.triggerJumpscareTwo(
+          sheetAsset: sheetAsset,
+          audioAsset: i == 0 ? audioAsset : null,
+          frameCount: frameCount,
+          columns: columns,
+          stepTime: stepTime,
+        );
+        if (i < times - 1 && gapMs > 0) {
+          await _wait(gapMs);
+        }
+      }
+    };

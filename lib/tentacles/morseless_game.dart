@@ -27,6 +27,8 @@ class MorselessGame extends FlameGame
   final ValueNotifier<bool> isTransitioning = ValueNotifier(false);
   final ValueNotifier<SpriteAnimation?> activeJumpscareAnimation =
   ValueNotifier(null);
+  final ValueNotifier<SpriteAnimation?> activeJumpscareTwoAnimation =
+  ValueNotifier(null);
   final ValueNotifier<DialogueLine?> activeDialogue = ValueNotifier(null);
   final ValueNotifier<String?> activeJumpscare = ValueNotifier(null);
   final ValueNotifier<InteractableZone?> nearbyPrompt = ValueNotifier(null);
@@ -173,10 +175,18 @@ class MorselessGame extends FlameGame
 
     if (line.triggerJumpscare) {
       _advancing = true;
-      await triggerJumpscare(
-        imageAsset: line.jumpscareAsset,
-        audioAsset: line.audioAsset,
-      );
+      final cleanAsset = line.jumpscareAsset?.replaceFirst('assets/images/', '');
+      if (cleanAsset == 'jumpscare2.png') {
+        await triggerJumpscareTwo(
+          sheetAsset: 'jumpscare2.png',
+          audioAsset: line.audioAsset ?? 'jumpscare_1.wav',
+        );
+      } else {
+        await triggerJumpscare(
+          imageAsset: line.jumpscareAsset,
+          audioAsset: line.audioAsset,
+        );
+      }
       _advancing = false;
       if (session != _dialogueSession || !_dialogueOpen) return;
     }
@@ -240,7 +250,9 @@ class MorselessGame extends FlameGame
 
     player = PlayerComponent(position: Vector2(spawnX, spawnY));
     await world.add(player);
-    await world.add(NextObjectiveArrowComponent());
+    if (!camera.viewport.children.any((c) => c is NextObjectiveArrowComponent)) {
+      await camera.viewport.add(NextObjectiveArrowComponent());
+    }
     camera.follow(player);
     camera.viewfinder.zoom = defaultZoom;
 
@@ -291,6 +303,9 @@ class MorselessGame extends FlameGame
         position: Vector2(320, 505),
         dialogueId: 'scene11_confrontation',
       );
+    }
+    if (mapName == 'friend_house_ground.tmx' && storyFlags.contains('hadel_killed')) {
+      await _spawnDeadHadelSprite(Vector2(320, 505));
     }
   }
 
@@ -397,7 +412,6 @@ class MorselessGame extends FlameGame
       var zoneW = obj.width;
       var zoneH = obj.height;
 
-      // Move scene9_desk_investigate onto the chair coordinates in office_place.tmx
       if (dialogueId == 'scene9_desk_investigate') {
         zoneX = 305.387;
         zoneY = 357.549;
@@ -436,6 +450,13 @@ class MorselessGame extends FlameGame
 
   Future<void> _spawnDeadHadelSprite(Vector2 floorPos) async {
     try {
+      // Remove the old Hadel interactable zone so it can't trigger old dialogue.
+      for (final zone in world.children.whereType<InteractableZone>().toList()) {
+        if (zone.dialogueId == 'scene11_confrontation') {
+          zone.removeFromParent();
+        }
+      }
+
       final img = await images.load('hadel_dead.png');
       final deadSprite = SpriteComponent(
         sprite: Sprite(img),
@@ -443,16 +464,67 @@ class MorselessGame extends FlameGame
         size: Vector2(28, 28),
         anchor: Anchor.center,
         priority: 5,
-      )
-        ..angle = 1.5708 // rotated sideways on the floor
-        ..paint = (Paint()..colorFilter = const ColorFilter.mode(Colors.black45, BlendMode.darken));
-      await world.add(deadSprite);
+      )..angle = 1.5708; // rotated sideways on the floor, no dark box filter
+
+      // Spawn a contact/interact zone that triggers a distinct dead-Hadel line.
+      final deadZone = InteractableZone(
+        dialogueId: 'scene12_dead_hadel',
+        autoTrigger: true,
+        position: Vector2(floorPos.x - 20, floorPos.y - 20),
+        size: Vector2(40, 40),
+      );
+
+      await world.addAll([deadSprite, deadZone]);
     } catch (e) {
       debugPrint('Could not spawn dead Hadel sprite: $e');
     }
   }
 
   bool isCutsceneActive = false;
+
+  Future<void> triggerJumpscareTwo({
+    String sheetAsset = 'jumpscare2.png',
+    String? audioAsset = 'jumpscare_1.wav',
+    int frameCount = 40, // 4000x5120 sheet with 800x640 frames = 5 columns x 8 rows
+    int columns = 5,
+    double stepTime = 0.03,
+    Vector2? frameSize,
+  }) async {
+    try {
+      final sheet = await images.load(sheetAsset);
+      final size = frameSize ?? Vector2(800, 640);
+
+      final anim = SpriteAnimation.fromFrameData(
+        sheet,
+        SpriteAnimationData.sequenced(
+          amount: frameCount,
+          amountPerRow: columns,
+          stepTime: stepTime,
+          textureSize: size,
+          loop: false,
+        ),
+      );
+
+      activeJumpscareTwoAnimation.value = anim;
+      overlays.add('JumpscareTwoOverlay');
+
+      if (audioAsset != null && audioAsset.isNotEmpty) {
+        try {
+          await FlameAudio.play(audioAsset);
+        } catch (_) {
+          debugPrint('Audio "$audioAsset" failed to play.');
+        }
+      }
+
+      final totalMs = (frameCount * stepTime * 1000).round();
+      await Future.delayed(Duration(milliseconds: totalMs));
+    } catch (e) {
+      debugPrint('Failed to load jumpscare2 sheet "$sheetAsset": $e');
+    } finally {
+      overlays.remove('JumpscareTwoOverlay');
+      activeJumpscareTwoAnimation.value = null;
+    }
+  }
 
   Future<void> triggerJumpscare({String? imageAsset, String? audioAsset}) async {
     String validAsset = 'FLASH_FALLBACK';

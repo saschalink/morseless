@@ -132,6 +132,10 @@ class MorselessDialogueExec extends MorselessGame {
     player.faceDirection(FacingDirection.left);
     await Future.delayed(const Duration(milliseconds: 450));
     await runBeat(beat);
+    player.position = Vector2(
+      271,
+      391,
+    );
   }
 
   Future<void> runBeat(StoryBeat b) async {
