@@ -308,7 +308,7 @@ class CutsceneDialogue {
           text: "That's... not that far actually. I'll head to his after work."),
       DialogueLine(
           speaker: 'James',
-          text: "All if have to do... is follow the roads after the cafe."),
+          text: "All i have to do... is follow the roads after the cafe."),
       DialogueLine(
           speaker: 'James',
           text: "Its the second to last house before the place where road networks is blocked."),

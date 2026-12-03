@@ -24,7 +24,7 @@ enum FacingDirection { right, up, left, down }
 class PlayerComponent extends SpriteAnimationGroupComponent<PlayerAnimState>
     with HasGameRef<MorselessGame>, CollisionCallbacks, KeyboardHandler {
   bool canMove = true;
-  final double speed = 100.0;
+  final double speed = 400;//100.0;
   Vector2 moveDirection = Vector2.zero();
   Vector2 _lastValidPosition = Vector2.zero();
   DateTime _lastLockMessage = DateTime.fromMillisecondsSinceEpoch(0);

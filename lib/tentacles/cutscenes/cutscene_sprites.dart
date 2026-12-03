@@ -16,6 +16,7 @@ class CharacterSheet {
     this.idleStepTime = 0.16,
     this.walkStepTime = 0.11,
     this.directional = true,
+    this.gridRows = false,
   }) : frameSize = frameSize ?? Vector2(16, 32);
 
   final String id;
@@ -26,6 +27,7 @@ class CharacterSheet {
   final double idleStepTime;
   final double walkStepTime;
   final bool directional;
+  final bool gridRows;
 
   Future<Map<String, SpriteAnimation>> load(Images images) async {
     final idle = await images.load(idleAsset);
@@ -39,6 +41,15 @@ class CharacterSheet {
     return map;
   }
 
+  Vector2 _texturePosForFacing(Facing f) {
+    if (!directional) return Vector2.zero();
+    if (gridRows) {
+      // Rows match Facing order: right (0), up (1), left (2), down (3)
+      return Vector2(0, frameSize.y * f.index);
+    }
+    return Vector2(frameSize.x * frames * f.index, 0);
+  }
+
   SpriteAnimation _build(ui.Image sheet, Facing f, double stepTime) {
     final anim = SpriteAnimation.fromFrameData(
       sheet,
@@ -46,9 +57,7 @@ class CharacterSheet {
         amount: frames,
         stepTime: stepTime,
         textureSize: frameSize,
-        texturePosition: directional
-            ? Vector2(frameSize.x * frames * f.index, 0)
-            : Vector2.zero(),
+        texturePosition: _texturePosForFacing(f),
       ),
     );
     for (final frame in anim.frames) {
@@ -98,10 +107,16 @@ class CutsceneSprites {
   static final child = CharacterSheet(
     id: 'child',
     idleAsset: 'Characters/idle animation Sheet.png',
+    frameSize: Vector2(32, 32),
+    frames: 5,
+    gridRows: true,
   );
   static final monster = CharacterSheet(
     id: 'monster',
-    idleAsset: 'Characters/Sprite-fantasma1.png',
+    idleAsset: 'Characters/Sprite-fantasma3.png',
+    frameSize: Vector2(128, 128),
+    frames: 5,
+    directional: false,
   );
 }
 
